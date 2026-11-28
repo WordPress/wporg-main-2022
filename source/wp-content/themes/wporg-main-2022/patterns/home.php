@@ -365,7 +365,7 @@ esc_html_e( 'Discover WordPress [stable_branch]', 'wporg' );
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( __( 'https://mercantile.wordpress.org/', 'wporg' ) ); ?>"><?php esc_html_e( 'Shop new arrivals', 'wporg' ); ?></a></div>
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( __( 'https://mercantile.wordpress.org/?utm_source=wordpress.org&utm_medium=homepage&utm_campaign=new-arrivals', 'wporg' ) ); ?>"><?php esc_html_e( 'Shop new arrivals', 'wporg' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:column -->
