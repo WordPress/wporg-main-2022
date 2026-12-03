@@ -132,8 +132,12 @@ function getEntry( page, allPages, manifest ) {
 		parentId = ancestor.parent;
 	}
 
-	// An assigned block template already shows another page's pattern; old-theme ones (`page-*.php`) are ignored.
-	if ( page.template && existsSync( path.join( TEMPLATES_DIR, `${ page.template }.html` ) ) ) {
+	// An assigned block template shows another page's pattern, unless it's the placeholder or an old-theme one.
+	if (
+		page.template &&
+		IN_PROGRESS_TEMPLATE !== page.template &&
+		existsSync( path.join( TEMPLATES_DIR, `${ page.template }.html` ) )
+	) {
 		throw new Error( `it's assigned the "${ page.template }" template. Add it to the manifest by hand.` );
 	}
 
@@ -182,9 +186,7 @@ async function findNewPages( manifest ) {
 		return [];
 	}
 
-	const candidates = allPages.filter(
-		( page ) => IN_PROGRESS_TEMPLATE !== page.template && ! manifest.some( ( entry ) => entry.id === page.id )
-	);
+	const candidates = allPages.filter( ( page ) => ! manifest.some( ( entry ) => entry.id === page.id ) );
 
 	const usesNew = await Promise.all(
 		candidates.map( ( page ) =>

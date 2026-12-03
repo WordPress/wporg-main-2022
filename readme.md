@@ -195,7 +195,7 @@ Fill in the page's SEO description in the Jetpack sidebar. The sync writes it in
 
 2. Review the pull request
 
-The [Sync page content](https://github.com/WordPress/wporg-main-2022/actions/workflows/content-update.yml) action runs hourly, and picks up every published page that isn't in `./env/page-manifest.json` yet (pages the theme switcher keeps on the old theme are skipped). It adds the page to the manifest, generates its pattern and page template, and opens (or updates) the "Content updates from Page Editor" pull request with a screenshot of the page. To get it sooner, run the action manually from `trunk`.
+The [Sync page content](https://github.com/WordPress/wporg-main-2022/actions/workflows/content-update.yml) action runs hourly, and picks up every published page that isn't in `./env/page-manifest.json` yet, including pages still hidden behind the `page-in-progress` template (pages the theme switcher keeps on the old theme are skipped). It adds the page to the manifest, generates its pattern and page template, and opens (or updates) the "Content updates from Page Editor" pull request with a screenshot of the page. To get it sooner, run the action manually from `trunk`.
 
 The page looks the same before and after the sync: if the content has no H1 of its own, the sync adds the page title and padding to the pattern, like the default page template shows them. Designed pages that shouldn't show a title (like the release microsites) opt out with `"title": false` in their manifest entry. Content that embeds synced patterns doesn't get a title automatically, since the pattern may hold the H1; add `"title": true` if it needs one.
 
@@ -224,6 +224,28 @@ Create the page in your local environment, view it, and commit the changes.
 Merge the pull request and wait for the actions to finish. Merging doesn't deploy anything: use the sync script `bin/sync/main.sh` on your sandbox to sync the changes, and deploy wporg.
 
 The new page should be live 🎉
+
+### Launching a release page
+
+The page for release X.Y lives at `/download/releases/X-Y/`. It’s deployed ahead of time behind a placeholder, and launched by switching its template.
+
+1. Publish it hidden
+
+Create the page under “Release Archive” with the slug `X-Y`, give the design its own H1 (otherwise the page title is added above it), and fill in the SEO description. Choose the `page-in-progress` template, then publish. Visitors get a placeholder linking to the News blog, the Developer Blog, and upcoming events, and search engines and link previews skip the page. Editors can still use “Preview in new tab”.
+
+2. Deploy it before release day
+
+The sync adds the page to the content pull request, with its pattern and a `page-X-Y.html` template. Merge and deploy it as usual. The launched page shows the deployed pattern, not the editor content, so later edits need another merge and deploy before release day. Custom CSS for the page goes in the theme’s `src/style/style.scss`, [like the 6.6 release page’s](https://github.com/WordPress/wporg-main-2022/commit/557f92484719288edb3d1df363730f5737110687).
+
+3. Launch it
+
+When the release packages are out, switch the page’s template from `page-in-progress` to `page-X-Y` in the editor and update it. The page is live immediately, so the release post, which links to it, can go out.
+
+4. Sync it to the locale sites
+
+Locale sites get the page and its template only when a deployer runs the Rosetta sync on their sandbox, so run it right after the launch. Running it earlier is safe: the locale sites then show the placeholder until the sync after launch.
+
+`php bin/sync-static-wporg-pages-to-rosetta.php /download/releases/X-Y`
 
 ### Updating an existing page
 
