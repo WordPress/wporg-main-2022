@@ -278,5 +278,11 @@
 		"slug": "reprint",
 		"pattern": "reprint.php",
 		"template": "page-reprint.html"
+	},
+	{
+		"id": 54045,
+		"slug": "design",
+		"pattern": "design.php",
+		"template": "page-design.html"
 	}
 ]
