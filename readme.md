@@ -243,7 +243,7 @@ When the release packages are out, switch the page’s template from `page-in-pr
 
 4. Sync it to the locale sites
 
-Locale sites copy the page and its template only when a deployer runs the Rosetta sync on their sandbox, and show the placeholder until then. Running it early is safe.
+Locale sites get the page and its template only when a deployer runs the Rosetta sync on their sandbox, so run it right after the launch. Running it earlier is safe: the locale sites then show the placeholder until the sync after launch.
 
 `php bin/sync-static-wporg-pages-to-rosetta.php /download/releases/X-Y`
 
