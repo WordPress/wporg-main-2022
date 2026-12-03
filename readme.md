@@ -195,7 +195,7 @@ Fill in the page's SEO description in the Jetpack sidebar. The sync writes it in
 
 2. Review the pull request
 
-The [Sync page content](https://github.com/WordPress/wporg-main-2022/actions/workflows/content-update.yml) action runs hourly, and picks up every published page that isn't in `./env/page-manifest.json` yet (pages the theme switcher keeps on the old theme are skipped). It adds the page to the manifest, generates its pattern and page template, and opens (or updates) the "Content updates from Page Editor" pull request with a screenshot of the page. To get it sooner, run the action manually from `trunk`.
+The [Sync page content](https://github.com/WordPress/wporg-main-2022/actions/workflows/content-update.yml) action runs hourly, and picks up every published page that isn't in `./env/page-manifest.json` yet, including pages still hidden behind the `page-in-progress` template (pages the theme switcher keeps on the old theme are skipped). It adds the page to the manifest, generates its pattern and page template, and opens (or updates) the "Content updates from Page Editor" pull request with a screenshot of the page. To get it sooner, run the action manually from `trunk`.
 
 The page looks the same before and after the sync: if the content has no H1 of its own, the sync adds the page title and padding to the pattern, like the default page template shows them. Designed pages that shouldn't show a title (like the release microsites) opt out with `"title": false` in their manifest entry. Content that embeds synced patterns doesn't get a title automatically, since the pattern may hold the H1; add `"title": true` if it needs one.
 
@@ -224,6 +224,34 @@ Create the page in your local environment, view it, and commit the changes.
 Merge the pull request and wait for the actions to finish. Merging doesn't deploy anything: use the sync script `bin/sync/main.sh` on your sandbox to sync the changes, and deploy wporg.
 
 The new page should be live 🎉
+
+### Launching a release page
+
+Each major release gets its own page under `/download/releases/` (for example, `/download/releases/7-1/`). It stays hidden until the release is announced: its pattern and template are deployed ahead of time, and the launch is a template switch in the editor.
+
+1. Build the page and publish it hidden
+
+Create the page as a child of the “Release Archive” page (`/download/releases/`), with the version as its slug (`7-2`). Give the design its own H1, so the page title isn't added above it, and fill in the SEO description.
+
+In the Template panel, choose `page-in-progress`, then publish. Visitors see a placeholder that points to the News blog, the Developer Blog, and upcoming events, and search engines and link previews don't get the page. Logged-in editors can still see the real content with “Preview in new tab”.
+
+2. Deploy it before release day
+
+The Sync page content action adds the hidden page to the “Content updates from Page Editor” pull request, with its pattern and its release template, `page-7-2.html`. Merge and deploy it like any new page. The page keeps showing the placeholder until its template is switched.
+
+At launch, the page shows its deployed pattern, not what's in the editor. Content changes made after the deploy need another merge and deploy before release day. Custom CSS for the page goes out the same way, in a regular pull request to `trunk`.
+
+3. Launch it with the release announcement
+
+Once the release packages are out, open the page in the editor, change its template from `page-in-progress` to the release template, `page-7-2`, and update the page. It's live on wordpress.org right away. Then the release post can go out, since it links to the page.
+
+4. Sync it to the locale sites
+
+Locale sites copy the page, including its template, only when the Rosetta sync runs. Until a deployer runs it on their sandbox, they show the placeholder:
+
+`php bin/sync-static-wporg-pages-to-rosetta.php /download/releases/7-2`
+
+Running it earlier, while the page is still in progress, is safe: the locale sites get the placeholder too.
 
 ### Updating an existing page
 
