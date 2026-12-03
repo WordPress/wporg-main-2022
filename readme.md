@@ -241,11 +241,7 @@ The sync adds the page to the content pull request, with its pattern and a `page
 
 When the release packages are out, switch the page’s template from `page-in-progress` to `page-X-Y` in the editor and update it. The page is live immediately, so the release post, which links to it, can go out.
 
-4. Sync it to the locale sites
-
-Locale sites get the page and its template only when a deployer runs the Rosetta sync on their sandbox, so run it right after the launch. Running it earlier is safe: the locale sites then show the placeholder until the sync after launch.
-
-`php bin/sync-static-wporg-pages-to-rosetta.php /download/releases/X-Y`
+Locale sites follow on their own: about a minute after each change to the page, including publishing, launching, or unpublishing it, they get the same content and template. If one hasn’t caught up, a deployer can sync it by hand from their sandbox with `php bin/sync-static-wporg-pages-to-rosetta.php /download/releases/X-Y`.
 
 ### Updating an existing page
 
