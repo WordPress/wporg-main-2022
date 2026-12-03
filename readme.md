@@ -235,7 +235,7 @@ Create the page under “Release Archive” with the slug `X-Y`, give the design
 
 2. Deploy it before release day
 
-The sync adds the page to the content pull request, with its pattern and a `page-X-Y.html` template. Merge and deploy it as usual. The launched page shows the deployed pattern, not the editor content, so later edits need another merge and deploy before release day. Custom CSS goes to `trunk` in a regular pull request.
+The sync adds the page to the content pull request, with its pattern and a `page-X-Y.html` template. Merge and deploy it as usual. The launched page shows the deployed pattern, not the editor content, so later edits need another merge and deploy before release day. Custom CSS for the page goes in the theme’s `src/style/style.scss` (like the 6.6 release page’s), in its own pull request to `trunk`, since the content pull request is rebuilt on every sync. Deploy it before release day too.
 
 3. Launch it
 
