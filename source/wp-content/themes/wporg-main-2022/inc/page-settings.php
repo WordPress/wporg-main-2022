@@ -17,15 +17,16 @@ function register_page_settings(): void {
 		'page',
 		'_wporg_header_footer_style',
 		array(
-			'type'          => 'string',
-			'single'        => true,
-			'default'       => '',
-			'show_in_rest'  => array(
+			'type'              => 'string',
+			'single'            => true,
+			'default'           => '',
+			'revisions_enabled' => true, // Previews of published pages read the unsaved pick from the autosave.
+			'show_in_rest'      => array(
 				'schema' => array(
 					'enum' => array( '', 'white-on-black', 'black-on-white' ),
 				),
 			),
-			'auth_callback' => '__return_true', // Protected meta; editing it still takes edit_post on the page.
+			'auth_callback'     => '__return_true', // Protected meta; editing it still takes edit_post on the page.
 		)
 	);
 }

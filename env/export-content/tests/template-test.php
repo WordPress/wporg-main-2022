@@ -21,8 +21,8 @@ class Template_Test extends WP_UnitTestCase {
 	public function data_styles(): array {
 		return array(
 			'picked'     => array( 'white-on-black', '{"style":"white-on-black"} ' ),
-			'not picked' => array( '', '{"style":"black-on-white"} ' ),
-			'unknown'    => array( '"} /--><!-- wp:html --><script>', '{"style":"black-on-white"} ' ),
+			'not picked' => array( '', '{"textColor":"charcoal-2"} ' ),
+			'unknown'    => array( '"} /--><!-- wp:html --><script>', '{"textColor":"charcoal-2"} ' ),
 		);
 	}
 
@@ -36,7 +36,7 @@ class Template_Test extends WP_UnitTestCase {
 	 */
 	public function test_writes_picked_style( string $style, string $expected ): void {
 		$file = wp_tempnam( 'template' );
-		copy( dirname( __DIR__, 3 ) . '/wp-content/themes/wporg-main-2022/templates/page-7-1.html', $file );
+		file_put_contents( $file, "<!-- wp:wporg/global-header {\"textColor\":\"charcoal-2\"} /-->\n\n<!-- wp:pattern {\"slug\":\"wporg-main-2022/7-1\"} /-->\n\n<!-- wp:wporg/global-footer {\"textColor\":\"charcoal-2\"} /-->\n" );
 
 		ob_start();
 		try {
