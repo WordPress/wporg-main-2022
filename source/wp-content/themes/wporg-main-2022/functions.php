@@ -13,6 +13,7 @@ require_once __DIR__ . '/inc/data-liberation-handbook.php';
 require_once __DIR__ . '/inc/recaptcha.php';
 require_once __DIR__ . '/inc/privacy-functions.php';
 require_once __DIR__ . '/inc/page-layout.php';
+require_once __DIR__ . '/inc/page-settings.php';
 
 // Block files
 require_once __DIR__ . '/src/download-counter/index.php';
