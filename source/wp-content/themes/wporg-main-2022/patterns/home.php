@@ -88,7 +88,7 @@
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
 
-<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"top":"40px","left":"60px"}}},"blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"dateTime":{"schedules":[{"enable":true,"start":"","end":""}]}}}]}} -->
+<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"top":"40px","left":"60px"}}},"blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"dateTime":{"schedules":[{"enable":true,"start":"","end":"2026-12-08T16:00:00"}]}}}]}} -->
 <div class="wp-block-columns alignwide"><!-- wp:column {"width":"50%"} -->
 <div class="wp-block-column" style="flex-basis:50%"><!-- wp:spacer {"height":"var:preset|spacing|20"} -->
 <div aria-hidden="true" class="wp-block-spacer" style="height:var(--wp--preset--spacing--20)"></div>
@@ -117,70 +117,20 @@ esc_html_e( 'https://wordpress.org/download/releases/[stable_branch]/', 'wporg' 
 <figure class="wp-block-image size-full has-custom-border"><img alt="<?php esc_attr_e( 'A collage of WordPress 7.1 features: a theme shown on desktop and mobile, the WordPress 7.1 logo, a comment reply with mention suggestions, and image cropping controls.', 'wporg' ); ?>" class="wp-image-52887" src="https://wordpress.org/files/2026/08/Whats-new-visual-7.1.webp" style="border-style:none;border-width:0px"></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column --></div>
-<!-- /wp:columns --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"metadata":{"name":"Core Features 6.9","blockVisibility":false},"align":"full","style":{"spacing":{"padding":{"top":"5rem","bottom":"5rem","left":"var:preset|spacing|edge-space","right":"var:preset|spacing|edge-space"},"blockGap":"80px"}},"backgroundColor":"light-grey-2","layout":{"type":"constrained"},"blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"dateTime":{"schedules":[{"enable":true,"start":"2025-12-02T21:00:00","end":""}]}}}]}} -->
-<div class="wp-block-group alignfull has-light-grey-2-background-color has-background" style="padding-top:5rem;padding-right:var(--wp--preset--spacing--edge-space);padding-bottom:5rem;padding-left:var(--wp--preset--spacing--edge-space)"><!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"top":"40px","left":"40px"}}}} -->
-<div class="wp-block-columns alignwide"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:image {"id":48979,"sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img alt="<?php esc_attr_e( 'The WordPress block inserter, showing a grid of blocks including paragraph, quote, and image.', 'wporg' ); ?>" class="wp-image-48979" src="https://wordpress.org/files/2025/12/wporg-69-design.png"></figure>
-<!-- /wp:image -->
-
-<!-- wp:heading {"style":{"typography":{"fontSize":"18px","lineHeight":"1.88"}},"fontFamily":"inter"} -->
-<h2 class="wp-block-heading has-inter-font-family" style="font-size:18px;line-height:1.88"><strong><?php esc_html_e( 'Design', 'wporg' ); ?></strong></h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"is-style-short-text"} -->
-<p class="is-style-short-text"><?php _e( 'Create any website with flexible design tools and the power of <a data-id="20359" data-type="page" href="https://wordpress.org/blocks/">blocks</a>. Start with a blank canvas or choose a <a data-id="https://wordpress.org/themes/" data-type="link" href="https://wordpress.org/themes/">theme</a>. Customize every detail—no code needed.', 'wporg' ); ?></p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column -->
-
-<!-- wp:column -->
-<div class="wp-block-column"><!-- wp:image {"id":48978,"sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img alt="<?php esc_attr_e( 'An image block selected in the WordPress editor, with its toolbar open above a photo of blue flowers.', 'wporg' ); ?>" class="wp-image-48978" src="https://wordpress.org/files/2025/12/wporg-69-build.png"></figure>
-<!-- /wp:image -->
-
-<!-- wp:heading {"style":{"typography":{"fontSize":"18px","lineHeight":"1.88"}},"fontFamily":"inter"} -->
-<h2 class="wp-block-heading has-inter-font-family" style="font-size:18px;line-height:1.88"><strong><?php esc_html_e( 'Build', 'wporg' ); ?></strong></h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"is-style-short-text"} -->
-<p class="is-style-short-text"><?php esc_html_e( 'See how your site will look in real time, even as you add, edit, and rearrange content—with intuitive editing and integrated features to manage it all.', 'wporg' ); ?></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p><?php _e( '<a href="https://wordpress.org/gutenberg/">Try the Block Editor</a>', 'wporg' ); ?></p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column -->
-
-<!-- wp:column -->
-<div class="wp-block-column"><!-- wp:image {"id":48981,"sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img alt="<?php esc_attr_e( 'A published website with a full-width mountain photograph and large display type.', 'wporg' ); ?>" class="wp-image-48981" src="https://wordpress.org/files/2025/12/wporg-69-publish.png"></figure>
-<!-- /wp:image -->
-
-<!-- wp:heading {"style":{"typography":{"fontSize":"18px","lineHeight":"1.88"}},"fontFamily":"inter"} -->
-<h2 class="wp-block-heading has-inter-font-family" style="font-size:18px;line-height:1.88"><strong><?php esc_html_e( 'Extend', 'wporg' ); ?></strong></h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"is-style-short-text"} -->
-<p class="is-style-short-text"><?php _e( 'Make your site do whatever you need it to. Add a store, analytics, newsletter, social media integration; you’re in control with an extensive library of <a data-id="https://wordpress.org/plugins/" data-type="link" href="https://wordpress.org/plugins/">plugins</a>.', 'wporg' ); ?></p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column --></div>
 <!-- /wp:columns -->
 
-<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"top":"40px","left":"60px"}}}} -->
+<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"top":"40px","left":"60px"}}},"blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"dateTime":{"schedules":[{"enable":true,"start":"2026-12-08T16:00:00","end":""}]}}}]}} -->
 <div class="wp-block-columns alignwide"><!-- wp:column {"width":"50%"} -->
 <div class="wp-block-column" style="flex-basis:50%"><!-- wp:spacer {"height":"var:preset|spacing|20"} -->
 <div aria-hidden="true" class="wp-block-spacer" style="height:var(--wp--preset--spacing--20)"></div>
 <!-- /wp:spacer -->
 
 <!-- wp:heading {"fontSize":"heading-3"} -->
-<h2 class="wp-block-heading has-heading-3-font-size"><?php esc_html_e( "See what's new", 'wporg' ); ?></h2>
+<h2 class="wp-block-heading has-heading-3-font-size"><?php esc_html_e( 'WordPress 7.2 makes room for words', 'wporg' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-short-text"} -->
-<p class="is-style-short-text"><?php esc_html_e( 'With WordPress 6.9 you can work together, create faster, and build with more control. Leave notes right on your blocks, drag and drop with ease, and use the command palette anywhere, including the admin, to stay in flow. From stretchy text that fits perfectly to new blocks like Accordion, MathML, and Time to Read, every detail is built to make collaboration and creation smoother.', 'wporg' ); ?></p>
+<p class="is-style-short-text"><?php esc_html_e( "Meet Ipsum, a minimal new default theme for blogging that's ready for your own touch. Discover new content on your favorite WordPress sites with a new /?random/ address, react to Notes with emoji, and enjoy refreshed admin icons.", 'wporg' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
@@ -188,17 +138,14 @@ esc_html_e( 'https://wordpress.org/download/releases/[stable_branch]/', 'wporg' 
 <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php
 /* translators: [stable_branch] is a shortcode and should not be translated. */
 esc_html_e( 'https://wordpress.org/download/releases/[stable_branch]/', 'wporg' );
-?>"><?php
-/* translators: [stable_branch] is a shortcode and should not be translated. */
-esc_html_e( 'Discover WordPress [stable_branch]', 'wporg' );
-?></a></div>
+?>"><?php esc_html_e( 'Explore WordPress 7.2', 'wporg' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"50%"} -->
-<div class="wp-block-column" style="flex-basis:50%"><!-- wp:image {"id":48980,"sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img alt="<?php esc_attr_e( 'A collage of WordPress 6.9 features: a comment left on a photo, a MathML equation block, and an image being dragged into place.', 'wporg' ); ?>" class="wp-image-48980" src="https://wordpress.org/files/2025/12/wporg-69-new.png"></figure>
+<div class="wp-block-column" style="flex-basis:50%"><!-- wp:image {"id":54779,"sizeSlug":"full","linkDestination":"none","style":{"border":{"width":"0px","style":"none"}}} -->
+<figure class="wp-block-image size-full has-custom-border"><img alt="" class="wp-image-54779" src="https://wordpress.org/files/2026/12/Whats-new-visual-7.2.webp" style="border-style:none;border-width:0px"></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
