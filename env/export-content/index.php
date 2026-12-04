@@ -52,8 +52,8 @@ foreach ( $manifest_items as $item ) {
 
 		try {
 			// `"title": false` keeps designed pages without a visible title; `true` adds it where it can't be detected.
-			generate_pattern( sprintf( $rest_url, $query ), sprintf( $pattern_path, $pattern ), $item->title ?? null, $item->slug );
-			generate_template( $item->slug, sprintf( $template_path, $template ) );
+			$exported = generate_pattern( sprintf( $rest_url, $query ), sprintf( $pattern_path, $pattern ), $item->title ?? null, $item->slug );
+			generate_template( $item->slug, sprintf( $template_path, $template ), $exported->meta->_wporg_header_footer_style ?? '' );
 		} catch ( Exception $e ) {
 			// The `::error::` prefix annotates the content sync's workflow run, which only shows one line.
 			echo '::error::' . $item->slug . ': ' . preg_replace( '/\s+/', ' ', trim( $e->getMessage() ) ) . "\n";

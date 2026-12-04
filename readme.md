@@ -191,6 +191,8 @@ To add or update a page using the new redesign, you need someone with at least �
 
 Ask someone with at least "editor" access to create a new page. Write your content, you can upload media and use blocks like any other site. Use the “Preview in new tab” to see your changes. Make sure the page has a title, then publish it.
 
+For a dark or light header and footer, pick “Dark” or “Light” under “Global header and footer” in the page sidebar. Previews show it right away; the sync writes it into the page’s template.
+
 Fill in the page's SEO description in the Jetpack sidebar. The sync writes it into the page's pattern, and search results and link previews show it, translated, on every locale site. Without one, they show the start of the page's English text.
 
 2. Review the pull request
@@ -199,7 +201,7 @@ The [Sync page content](https://github.com/WordPress/wporg-main-2022/actions/wor
 
 The page looks the same before and after the sync: if the content has no H1 of its own, the sync adds the page title and padding to the pattern, like the default page template shows them. Designed pages that shouldn't show a title (like the release microsites) opt out with `"title": false` in their manifest entry. Content that embeds synced patterns doesn't get a title automatically, since the pattern may hold the H1; add `"title": true` if it needs one.
 
-The action rebuilds that pull request from `trunk` on every run, so don't commit to it. Changes like a different header or footer style for the page's template, or `"title": false` in its manifest entry, go to `trunk` in a separate pull request after the content one is merged. You can pass custom header and footer styles like
+The action rebuilds that pull request from `trunk` on every run, so don't commit to it. Changes like `"title": false` in its manifest entry, or a header or footer style other than the dark and light ones editors can pick, go to `trunk` in a separate pull request after the content one is merged. The sync leaves a template’s header and footer alone unless a style is picked in the editor, so hand-made changes stay. You can pass custom header and footer styles like
 
 `<!-- wp:wporg/global-header {"style":{"border":{"bottom":{"color":"var:preset|color|light-grey-1","style":"solid","width":"1px"},"top":{},"right":{},"left":{}}},"backgroundColor":"white","textColor":"charcoal-2"} /-->`
 
@@ -231,7 +233,7 @@ The page for release X.Y lives at `/download/releases/X-Y/`. It’s deployed ahe
 
 1. Publish it hidden
 
-Create the page under “Release Archive” with the slug `X-Y`, give the design its own H1 (otherwise the page title is added above it), and fill in the SEO description. Choose the `page-in-progress` template, then publish. Visitors get a placeholder linking to the News blog, the Developer Blog, and upcoming events, and search engines and link previews skip the page. Editors can still use “Preview in new tab”.
+Create the page under “Release Archive” with the slug `X-Y`, give the design its own H1 (otherwise the page title is added above it), fill in the SEO description, and pick the header and footer style (release pages use “Light”). Choose the `page-in-progress` template, then publish. Visitors get a placeholder linking to the News blog, the Developer Blog, and upcoming events, and search engines and link previews skip the page. Editors can still use “Preview in new tab”.
 
 2. Deploy it before release day
 

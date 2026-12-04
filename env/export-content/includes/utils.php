@@ -30,6 +30,7 @@ add_action( 'http_api_curl', __NAMESPACE__ . '\filter_curl_options' );
  * @param string    $output_path The local file path to write the pattern to.
  * @param bool|null $add_title Whether to add the page title above the content, as page.html does. Null adds it when the content has no H1.
  * @param string    $slug The slug the page's template includes the pattern by.
+ * @return object The page, as the REST API returned it.
  */
 function generate_pattern( $url, $output_path, $add_title = null, $slug = '' ) {
 	$response = wp_remote_get( $url );
@@ -85,6 +86,8 @@ function generate_pattern( $url, $output_path, $add_title = null, $slug = '' ) {
 	} else {
 		echo 'Wrote ' . size_format( $bytes ) . ' to ' . $output_path . "\n";
 	}
+
+	return $post;
 }
 
 /**
@@ -165,12 +168,34 @@ function validate_pattern_code( string $code ): void {
 }
 
 /**
- * Create a page template to use this pattern.
+ * Set the global header and footer in template markup to the style picked in the editor.
+ *
+ * @param string $template Template markup.
+ * @param string $style    Picked style. Others leave the markup unchanged.
+ * @return string Template markup.
+ */
+function set_header_footer_style( string $template, string $style ): string {
+	if ( ! in_array( $style, array( 'white-on-black', 'black-on-white' ), true ) ) {
+		return $template;
+	}
+
+	foreach ( array( 'header', 'footer' ) as $part ) {
+		$template = preg_replace( "#<!-- wp:wporg/global-{$part}\b.*?/-->#s", "<!-- wp:wporg/global-{$part} {\"style\":\"{$style}\"} /-->", $template, 1 );
+	}
+
+	return $template;
+}
+
+/**
+ * Create a page template to use this pattern, or update its header and footer style.
+ *
+ * @throws Exception If writing the file fails.
  *
  * @param string $slug The slug of the pattern to include.
  * @param string $output_path The local file path to write the template to.
+ * @param string $style Optional. The header and footer style picked for the page in the editor.
  */
-function generate_template( $slug, $output_path ) {
+function generate_template( $slug, $output_path, $style = '' ) {
 	$template = <<<EOF
 <!-- wp:wporg/global-header /-->
 
@@ -184,12 +209,24 @@ function generate_template( $slug, $output_path ) {
 
 EOF;
 
-	// 'x' mode so we don't overwrite an existing file
-	if ( $fp = @fopen( $output_path, 'x' ) ) { // phpcs:ignore
-		$bytes = fwrite( $fp, $template );
-		fclose( $fp );
-		echo 'Wrote ' . size_format( $bytes ) . ' to ' . $output_path . "\n";
-	} else {
-		echo "Skipping $output_path\n";
+	// Existing templates may be customized by hand, so only the picked style changes them.
+	if ( file_exists( $output_path ) ) {
+		if ( ! $style ) {
+			echo "Skipping $output_path\n";
+			return;
+		}
+
+		$template = (string) file_get_contents( $output_path );
 	}
+
+	if ( $style ) {
+		$template = set_header_footer_style( $template, $style );
+	}
+
+	$bytes = file_put_contents( $output_path, $template );
+	if ( false === $bytes ) {
+		throw new Exception( esc_html( 'Unable to write to ' . $output_path ) );
+	}
+
+	echo 'Wrote ' . size_format( $bytes ) . ' to ' . $output_path . "\n";
 }
