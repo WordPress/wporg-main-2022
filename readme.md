@@ -191,7 +191,7 @@ To add or update a page using the new redesign, you need someone with at least �
 
 Ask someone with at least "editor" access to create a new page. Write your content, you can upload media and use blocks like any other site. Use the “Preview in new tab” to see your changes. Make sure the page has a title, then publish it.
 
-For a dark or light header and footer, pick “Dark” or “Light” under “Header and footer” in the page sidebar. Previews show it right away; the sync writes it into the page’s template.
+For a dark or light header and footer, pick “Dark” or “Light” under “Global header and footer” in the page sidebar. Previews show it right away; the sync writes it into the page’s template.
 
 Fill in the page's SEO description in the Jetpack sidebar. The sync writes it into the page's pattern, and search results and link previews show it, translated, on every locale site. Without one, they show the start of the page's English text.
 

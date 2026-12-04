@@ -19,7 +19,7 @@ function HeaderFooterPanel() {
 	const [ meta, setMeta ] = useEntityProp( 'postType', 'page', 'meta' );
 
 	return (
-		<PluginDocumentSettingPanel name="wporg-header-footer" title={ __( 'Header and footer', 'wporg' ) }>
+		<PluginDocumentSettingPanel name="wporg-header-footer" title={ __( 'Global header and footer', 'wporg' ) }>
 			{ /* Nothing selected until picked: unpicked pages keep their template's header and footer. */ }
 			<RadioControl
 				label={ __( 'Style', 'wporg' ) }
@@ -30,6 +30,10 @@ function HeaderFooterPanel() {
 					{ label: __( 'Light', 'wporg' ), value: 'black-on-white' },
 				] }
 				onChange={ ( value ) => setMeta( { ...meta, [ META_KEY ]: value } ) }
+				help={ __(
+					'The site-wide header and footer around this page. They don’t show in the editor; preview the page to see them.',
+					'wporg'
+				) }
 			/>
 		</PluginDocumentSettingPanel>
 	);
