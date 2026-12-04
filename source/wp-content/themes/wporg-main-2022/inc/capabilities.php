@@ -34,7 +34,13 @@ function unescape_block_css( $content ) {
 				function ( &$value, $key ) {
 					if ( 'css' === $key && is_string( $value ) ) {
 						// Only what nested selectors need; `<` stays escaped.
-						$value = strtr( $value, array( '&amp;' => '&', '&gt;' => '>' ) );
+						$value = strtr(
+							$value,
+							array(
+								'&amp;' => '&',
+								'&gt;'  => '>',
+							)
+						);
 					}
 				}
 			);
@@ -117,7 +123,7 @@ function check_caps_for_page_update( $response, $handler, $request ) {
  * @return mixed
  */
 function map_meta_caps( $required_caps, $current_cap, $user_id ) {
-	// Let page editors, designers included, add custom CSS, which multisite and DISALLOW_UNFILTERED_HTML limit to super admins.
+	// Let page editors, designers included, add custom CSS.
 	if ( 'edit_css' === $current_cap ) {
 		return array( 'edit_pages' );
 	}
