@@ -10,6 +10,41 @@ defined( 'WPINC' ) || die();
 add_filter( 'map_meta_cap', __NAMESPACE__ . '\map_meta_caps', 20, 3 ); // Needs to fire after meta caps in wporg-internal-notes.
 add_action( 'admin_init', __NAMESPACE__ . '\add_or_update_designer_role' );
 add_filter( 'rest_request_before_callbacks', __NAMESPACE__ . '\check_caps_for_page_update', 10, 3 );
+add_filter( 'content_save_pre', __NAMESPACE__ . '\unescape_block_css', 11 ); // After kses.
+
+/**
+ * Undo the escaping of `&` and `>` that kses applies to block custom CSS, which breaks selectors like `& > p`.
+ *
+ * Page editors can edit CSS without having unfiltered HTML, so kses still runs on what they save.
+ *
+ * @param string $content Slashed post content.
+ *
+ * @return string
+ */
+function unescape_block_css( $content ) {
+	$unslashed = wp_unslash( $content );
+	if ( ! has_filter( 'content_save_pre', 'wp_filter_post_kses' ) || ! str_contains( $unslashed, '"css"' ) ) {
+		return $content;
+	}
+
+	$unescape = function ( &$block ) {
+		if ( isset( $block['attrs']['style'] ) && is_array( $block['attrs']['style'] ) ) {
+			array_walk_recursive(
+				$block['attrs']['style'],
+				function ( &$value, $key ) {
+					if ( 'css' === $key && is_string( $value ) ) {
+						// Only what nested selectors need; `<` stays escaped.
+						$value = strtr( $value, array( '&amp;' => '&', '&gt;' => '>' ) );
+					}
+				}
+			);
+		}
+
+		return '';
+	};
+
+	return wp_slash( traverse_and_serialize_blocks( parse_blocks( $unslashed ), $unescape ) );
+}
 
 /**
  * Filter a rest api request, run fine-grained permission checks for Designer users.

@@ -21,7 +21,7 @@ class Capabilities_Test extends WP_UnitTestCase {
 		$page_id = self::factory()->post->create( array( 'post_type' => 'page' ) );
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'designer' ) ) );
 
-		$content = '<!-- wp:paragraph {"style":{"css":"color: red;"}} -->' . "\n" . '<p>One.</p>' . "\n" . '<!-- /wp:paragraph -->';
+		$content = '<!-- wp:paragraph {"style":{"css":"\u0026 \u003e a:hover { color: red; }"}} -->' . "\n" . '<p>One.</p>' . "\n" . '<!-- /wp:paragraph -->';
 		$request = new WP_REST_Request( 'POST', "/wp/v2/pages/{$page_id}" );
 		$request->set_param( 'content', $content );
 		$response = rest_do_request( $request );
