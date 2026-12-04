@@ -82,6 +82,11 @@ function check_caps_for_page_update( $response, $handler, $request ) {
  * @return mixed
  */
 function map_meta_caps( $required_caps, $current_cap, $user_id ) {
+	// Let page editors, designers included, add custom CSS, which multisite and DISALLOW_UNFILTERED_HTML limit to super admins.
+	if ( 'edit_css' === $current_cap ) {
+		return array( 'edit_pages' );
+	}
+
 	if ( 'edit_page' === $current_cap || 'edit_post' === $current_cap ) {
 		// Special safety limits for Designer role when editing pages
 		// phpcs:disable WordPress.Security.NonceVerification.Missing
