@@ -9,6 +9,8 @@
  * ⚠️ Do not require or include this file anywhere.
  */
 
+__( 'Design', 'wporg' );
+__( 'The tokens, components, and patterns behind the WordPress admin. Build interfaces that match WordPress, adapt to any theme, and stay accessible by default.', 'wporg' );
 __( 'Reprint', 'wporg' );
 __( 'Remembering Om Malik', 'wporg' );
 __( 'WordPress 7.1', 'wporg' );
