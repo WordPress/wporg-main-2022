@@ -212,6 +212,8 @@ jobs:
           title: 'Content updates from Page Editor'
           labels: Automated Content Update
           commit-message: '[automated] Sync content from Page Editor.'
+          # Defaults to the triggering actor, which for scheduled runs is whoever last edited this file.
+          author: 'github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>'
           body: |
             The following pages have been added or updated in the Page Editor.
             ```
