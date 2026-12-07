@@ -212,6 +212,7 @@ jobs:
           title: 'Content updates from Page Editor'
           labels: Automated Content Update
           commit-message: '[automated] Sync content from Page Editor.'
+          author: 'github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>'
           body: |
             The following pages have been added or updated in the Page Editor.
             ```
