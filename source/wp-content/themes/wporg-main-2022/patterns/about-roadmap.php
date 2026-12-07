@@ -46,11 +46,11 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php _e( 'Follow progress on the next major version in our <a href="https://core.trac.wordpress.org/" target="_blank" rel="noreferrer noopener">issue tracker</a>. Projected dates below are for rough planning purposes only.', 'wporg' ); ?></p>
+<p><?php _e( 'Follow progress on the next major version in our <a href="https://core.trac.wordpress.org/" rel="noreferrer noopener" target="_blank">issue tracker</a>. Projected dates below are for rough planning purposes only.', 'wporg' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:table -->
-<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th><strong><?php esc_html_e( 'Version', 'wporg' ); ?></strong></th><th><strong><?php esc_html_e( 'Planned', 'wporg' ); ?></strong></th></tr></thead><tbody><tr><td><?php esc_html_e( '7.2', 'wporg' ); ?></td><td><?php esc_html_e( 'December 10, 2026', 'wporg' ); ?></td></tr></tbody></table></figure>
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th><strong><?php esc_html_e( 'Version', 'wporg' ); ?></strong></th><th><strong><?php esc_html_e( 'Planned', 'wporg' ); ?></strong></th></tr></thead><tbody><tr><td><?php esc_html_e( '7.2', 'wporg' ); ?></td><td><?php esc_html_e( 'December 8, 2026', 'wporg' ); ?></td></tr></tbody></table></figure>
 <!-- /wp:table -->
 
 <!-- wp:paragraph -->
