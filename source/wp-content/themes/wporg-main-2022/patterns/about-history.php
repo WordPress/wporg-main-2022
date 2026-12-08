@@ -123,8 +123,8 @@
 <div class="wp-block-columns alignwide" style="border-bottom-color:var(--wp--preset--color--black-opacity-15);border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--20)"><!-- wp:column {"width":"58%"} -->
 <div class="wp-block-column" style="flex-basis:58%"><!-- wp:columns {"verticalAlignment":"top","style":{"spacing":{"blockGap":"var:preset|spacing|40"}}} -->
 <div class="wp-block-columns are-vertically-aligned-top"><!-- wp:column {"width":"180px"} -->
-<div class="wp-block-column" style="flex-basis:180px"><!-- wp:image {"id":54934,"aspectRatio":"1","scale":"cover","sizeSlug":"full","linkDestination":"none","style":{"@mobile":{"layout":{"selfStretch":"fixedNoShrink","flexSize":"150px"}}}} -->
-<figure class="wp-block-image size-full"><img alt="" class="wp-image-54934" src="https://wordpress.org/files/2026/12/Release-Edition-7.2-1-square.webp" style="aspect-ratio:1;object-fit:cover"></figure>
+<div class="wp-block-column" style="flex-basis:180px"><!-- wp:image {"id":54938,"aspectRatio":"1","scale":"cover","sizeSlug":"full","linkDestination":"none","style":{"@mobile":{"layout":{"selfStretch":"fixedNoShrink","flexSize":"150px"}}}} -->
+<figure class="wp-block-image size-full"><img alt="" class="wp-image-54938" src="https://wordpress.org/files/2026/12/Release-Cover-7.2.webp" style="aspect-ratio:1;object-fit:cover"></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column -->
 
