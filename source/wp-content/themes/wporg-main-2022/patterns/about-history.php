@@ -16,7 +16,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><?php _e( 'Read about the project’s journey through its first ten years in <a href="https://wordpress.org/book/" rel="noreferrer noopener" target="_blank">Milestones: The Story of WordPress</a>—with a follow-up covering the latest decade available in May 2023. Just in time for the project’s 20th anniversary.', 'wporg' ); ?></p>
+<p><?php _e( 'Read about the project’s journey through its first ten years in&nbsp;<a href="https://wordpress.org/book/" rel="noreferrer noopener" target="_blank">Milestones: The Story of WordPress</a>—with a follow-up covering the latest decade available in May 2023. Just in time for the project’s 20th anniversary.', 'wporg' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
@@ -118,6 +118,58 @@
 <div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--edge-space);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--edge-space)"><!-- wp:heading {"align":"wide","style":{"border":{"bottom":{"color":"var:preset|color|black-opacity-15","width":"1px"},"top":[],"right":[],"left":[]},"spacing":{"padding":{"bottom":"var:preset|spacing|20"}}},"fontSize":"heading-3"} -->
 <h2 class="wp-block-heading alignwide has-heading-3-font-size" style="border-bottom-color:var(--wp--preset--color--black-opacity-15);border-bottom-width:1px;padding-bottom:var(--wp--preset--spacing--20)"><?php esc_html_e( 'Releases', 'wporg' ); ?></h2>
 <!-- /wp:heading -->
+
+<!-- wp:columns {"metadata":{"name":"Release 7.1"},"align":"wide","style":{"border":{"bottom":{"color":"var:preset|color|black-opacity-15","width":"1px"},"top":[],"right":[],"left":[]},"spacing":{"padding":{"top":"var:preset|spacing|20","bottom":"var:preset|spacing|20"},"margin":{"top":"0","bottom":"0"},"blockGap":{"top":"var:preset|spacing|20","left":"var:preset|spacing|40"}}}} -->
+<div class="wp-block-columns alignwide" style="border-bottom-color:var(--wp--preset--color--black-opacity-15);border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--20)"><!-- wp:column {"width":"58%"} -->
+<div class="wp-block-column" style="flex-basis:58%"><!-- wp:columns {"verticalAlignment":"top","style":{"spacing":{"blockGap":"var:preset|spacing|40"}}} -->
+<div class="wp-block-columns are-vertically-aligned-top"><!-- wp:column {"width":"180px"} -->
+<div class="wp-block-column" style="flex-basis:180px"><!-- wp:image {"id":54934,"aspectRatio":"1","scale":"cover","sizeSlug":"full","linkDestination":"none","style":{"@mobile":{"layout":{"selfStretch":"fixedNoShrink","flexSize":"150px"}}}} -->
+<figure class="wp-block-image size-full"><img alt="" class="wp-image-54934" src="https://wordpress.org/files/2026/12/Release-Edition-7.2-1-square.webp" style="aspect-ratio:1;object-fit:cover"></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:columns {"className":"wporg-release-title","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"blockGap":{"top":"0","left":"var:preset|spacing|40"}}}} -->
+<div class="wp-block-columns wporg-release-title" style="margin-top:0;margin-bottom:0"><!-- wp:column {"width":"30%"} -->
+<div class="wp-block-column" style="flex-basis:30%"><!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0"}}},"textColor":"charcoal-1","fontSize":"extra-large"} -->
+<p class="has-charcoal-1-color has-text-color has-extra-large-font-size" style="margin-top:0"><?php esc_html_e( '7.2', 'wporg' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"width":"70%"} -->
+<div class="wp-block-column" style="flex-basis:70%"><!-- wp:heading {"level":3,"style":{"elements":{"link":{"color":{"text":"var:preset|color|charcoal-1"},"typography":{"textDecoration":"none"},":hover":{"typography":{"textDecoration":"underline"}}}},"spacing":{"margin":{"top":"0"}},"typography":{"fontStyle":"normal","fontWeight":"400"}},"textColor":"charcoal-1","fontSize":"extra-large","fontFamily":"inter"} -->
+<h3 class="wp-block-heading has-charcoal-1-color has-text-color has-link-color has-inter-font-family has-extra-large-font-size" style="margin-top:0;font-style:normal;font-weight:400"><?php _e( '<a data-id="https://wordpress.org/news/2026/12/vince/" data-type="link" href="https://wordpress.org/news/2026/12/vince/">Vince</a>', 'wporg' ); ?></h3>
+<!-- /wp:heading --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"width":"42%"} -->
+<div class="wp-block-column" style="flex-basis:42%"><!-- wp:group {"style":{"dimensions":{"minHeight":"100%"},"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch","verticalAlignment":"space-between"}} -->
+<div class="wp-block-group" style="min-height:100%"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-short-text","textColor":"charcoal-4","fontSize":"small"} -->
+<p class="is-style-short-text has-charcoal-4-color has-text-color has-small-font-size"><?php _e( 'Meet <em>Ipsum</em>, a new default theme. Discover something new with /⁠?⁠random, and explore refreshed dashboard icons.', 'wporg' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|blueberry-1"},"typography":{"textDecoration":"none"},":hover":{"typography":{"textDecoration":"underline"}}}}},"textColor":"charcoal-4","fontSize":"small"} -->
+<p class="has-charcoal-4-color has-text-color has-link-color has-small-font-size"><?php esc_html_e( 'Point releases:', 'wporg' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"textColor":"charcoal-4","fontSize":"small"} -->
+<p class="has-charcoal-4-color has-text-color has-small-font-size"><?php esc_html_e( 'December 8, 2026', 'wporg' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"external-link","fontSize":"small"} -->
+<p class="external-link has-small-font-size"><?php _e( '<a href="https://playground.wordpress.net/?wp=7.2">Launch 7.2</a>', 'wporg' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
 
 <!-- wp:columns {"metadata":{"name":"Release 7.1"},"align":"wide","style":{"border":{"bottom":{"color":"var:preset|color|black-opacity-15","width":"1px"},"top":[],"right":[],"left":[]},"spacing":{"padding":{"top":"var:preset|spacing|20","bottom":"var:preset|spacing|20"},"margin":{"top":"0","bottom":"0"},"blockGap":{"top":"var:preset|spacing|20","left":"var:preset|spacing|40"}}}} -->
 <div class="wp-block-columns alignwide" style="border-bottom-color:var(--wp--preset--color--black-opacity-15);border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--20)"><!-- wp:column {"width":"58%"} -->
