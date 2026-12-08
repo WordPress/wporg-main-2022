@@ -284,5 +284,11 @@
 		"slug": "design",
 		"pattern": "design.php",
 		"template": "page-design.html"
+	},
+	{
+		"id": 54654,
+		"slug": "7-2",
+		"pattern": "download-releases-7-2.php",
+		"template": "page-7-2.html"
 	}
 ]
