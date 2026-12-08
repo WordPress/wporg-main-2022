@@ -361,7 +361,7 @@
 <!-- wp:group {"metadata":{"name":"Jazzer spotlight"},"align":"wide","style":{"spacing":{"padding":{"top":"100px","right":"30px","bottom":"80px","left":"30px"},"blockGap":"60px"},"@mobile":{"spacing":{"padding":{"top":"60px","right":"10px","bottom":"40px","left":"10px"},"blockGap":"40px"}}},"backgroundColor":"white","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide has-white-background-color has-background" style="padding-top:100px;padding-right:30px;padding-bottom:80px;padding-left:30px"><!-- wp:group {"style":{"spacing":{"blockGap":"20px","padding":{"left":"20px","right":"20px"}}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
 <div class="wp-block-group" style="padding-right:20px;padding-left:20px"><!-- wp:heading {"style":{"typography":{"fontSize":"50px","lineHeight":"60px","textAlign":"center","fontStyle":"normal","fontWeight":"400"},"@mobile":{"typography":{"fontSize":"36px","lineHeight":"1.2"}}},"fontFamily":"eb-garamond"} -->
-<h2 class="wp-block-heading has-text-align-center has-eb-garamond-font-family" style="font-size:50px;font-style:normal;font-weight:400;line-height:60px"><em><?php esc_html_e( 'Jazzer in spotlight', 'wporg' ); ?></em></h2>
+<h2 class="wp-block-heading has-text-align-center has-eb-garamond-font-family" style="font-size:50px;font-style:normal;font-weight:400;line-height:60px"><em><?php esc_html_e( 'Jazzer spotlight', 'wporg' ); ?></em></h2>
 <!-- /wp:heading -->
 
 <!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"center"}} -->
