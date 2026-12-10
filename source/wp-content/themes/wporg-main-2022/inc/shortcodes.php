@@ -140,3 +140,31 @@ add_shortcode(
 		return esc_html( gmdate( $format, $timestamp ) );
 	}
 );
+
+/**
+ * Shortcode to display the latest stable version of WP-CLI (ex, 3.0.1).
+ *
+ * Empty if the version has never been fetched from GitHub.
+ */
+add_shortcode(
+	'wp_cli_version',
+	function () {
+		$release = get_wp_cli_latest_release();
+
+		return $release ? esc_html( $release['version'] ) : '';
+	}
+);
+
+/**
+ * Shortcode for a link to the release notes of the latest stable version of WP-CLI.
+ *
+ * Falls back to the latest release page on GitHub, which redirects to the same notes.
+ */
+add_shortcode(
+	'wp_cli_release_url',
+	function () {
+		$release = get_wp_cli_latest_release();
+
+		return esc_url( $release ? $release['url'] : WP_CLI_RELEASES_URL . '/latest' );
+	}
+);

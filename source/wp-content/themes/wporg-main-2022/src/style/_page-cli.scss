@@ -1,0 +1,45 @@
+/*
+ * WP-CLI page (/cli/): make each tile in the command grid one link.
+ *
+ * The command name in each tile links to its docs. The link stretches over the
+ * whole tile, so the icon and description are clickable too, while screen readers
+ * still get a single link per command.
+ */
+
+.wporg-cli-command {
+	position: relative;
+	transition: background-color 0.15s ease-in-out;
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
+
+	&:hover,
+	&:focus-within {
+		background-color: #262626;
+	}
+
+	a {
+		text-decoration: none;
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+		}
+
+		&:focus-visible {
+			outline: none;
+
+			&::after {
+				outline: 1.5px solid currentcolor;
+				outline-offset: -4px;
+			}
+		}
+	}
+
+	&:hover a,
+	a:focus-visible {
+		text-decoration: underline;
+	}
+}
