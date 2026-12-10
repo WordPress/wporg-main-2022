@@ -85,6 +85,8 @@ function privacy_process_request( $type ) {
 
 			if ( 'duplicate_request' === $api_request->get_error_code() ) {
 				$error_message = esc_html__( 'A request for this email address already exists. Please check your spam folder for your confirmation email.', 'wporg' );
+			} elseif ( 'request_in_progress' === $api_request->get_error_code() ) {
+				$error_message = esc_html__( 'An erasure request for this email address is already being processed. If you have any questions, please contact dpo@wordpress.org.', 'wporg' );
 			} elseif ( 'invalid_identifier' === $api_request->get_error_code() ) {
 				$error_message = esc_html__( 'The provided email was invalid. Please check the address and try again.', 'wporg' );
 			}
