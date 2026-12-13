@@ -117,12 +117,12 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php _e( "<a href=\"https://github.com/WordPress/data-liberation/discussions/79\">Phase 3</a> covers user-facing tools for extracting media, content, and design from closed platforms. AI coding tools like Claude Code, Codex, and Grok can handle the media and content well enough to rebuild a site inspired by the source. Design is harder. <a href=\"https://developer.wordpress.com/studio/\" rel=\"noopener\" target=\"_blank\">Studio by WordPress.com</a>'s open source <a href=\"https://github.com/Automattic/data-liberation-agent\" rel=\"noopener\" target=\"_blank\">data liberation agent plugin</a> pairs AI with purpose-built tooling, and it replicates a design much more closely than prompting a model on its own. It works with many platforms and has specialized tools for GoDaddy Websites & Marketing, Hostinger Website Builder, HubSpot, Shopify, Squarespace, Webflow, Weebly, and Wix.", 'wporg' ); ?></p>
+<p><?php _e( "<a href=\"https://github.com/WordPress/data-liberation/discussions/79\">Phase 3</a> covers user-facing tools for extracting media, content, and design from closed platforms. AI coding tools like Claude Code, Codex, and Grok can handle the media and content well enough to rebuild a site inspired by the source. Design is harder. <a href=\"https://wordpress.studio/\" rel=\"noopener\" target=\"_blank\">WordPress Studio</a>'s open source <a href=\"https://github.com/Automattic/data-liberation-agent\" rel=\"noopener\" target=\"_blank\">data liberation agent plugin</a> pairs AI with purpose-built tooling, and it replicates a design much more closely than prompting a model on its own. It works with many platforms and has specialized tools for GoDaddy Websites & Marketing, Hostinger Website Builder, HubSpot, Shopify, Squarespace, Webflow, Weebly, and Wix.", 'wporg' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( __( 'https://developer.wordpress.com/studio/', 'wporg' ) ); ?>"><?php esc_html_e( 'Download WordPress Studio', 'wporg' ); ?></a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( __( 'https://wordpress.studio/', 'wporg' ) ); ?>"><?php esc_html_e( 'Download WordPress Studio', 'wporg' ); ?></a></div>
 <!-- /wp:button -->
 
 <!-- wp:button -->
