@@ -3,6 +3,9 @@
  * Title: Security
  * Slug: wporg-main-2022/security
  * Inserter: no
+ *
+ * Generated from the page editor on wordpress.org. The content sync overwrites changes made here.
+ * Edit the page instead: https://wordpress.org/wp-admin/post.php?post=16394&action=edit
  */
 
 ?>

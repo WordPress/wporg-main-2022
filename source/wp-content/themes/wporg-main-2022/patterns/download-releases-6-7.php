@@ -3,6 +3,9 @@
  * Title: WordPress 6.7
  * Slug: wporg-main-2022/6-7
  * Inserter: no
+ *
+ * Generated from the page editor on wordpress.org. The content sync overwrites changes made here.
+ * Edit the page instead: https://wordpress.org/wp-admin/post.php?post=43192&action=edit
  */
 
 ?>
