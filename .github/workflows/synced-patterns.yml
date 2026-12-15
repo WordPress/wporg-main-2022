@@ -41,7 +41,7 @@ jobs:
       - name: Compare patterns with their pages
         run: |
           # Without rename detection, a renamed pattern is checked as a deletion and an addition.
-          CHANGED=$(git diff --name-only --no-renames --diff-filter=AMD HEAD^1 HEAD --'source/wp-content/themes/wporg-main-2022/patterns/*.php')
+          CHANGED=$(git diff --name-only --no-renames --diff-filter=AMD HEAD^1 HEAD -- 'source/wp-content/themes/wporg-main-2022/patterns/*.php')
           rm -f env/export-failures.txt
           npm run build:patterns || true
           if [ ! -f env/export-failures.txt ]; then
