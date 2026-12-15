@@ -111,13 +111,9 @@
 <p><?php esc_html_e( 'Run WordPress on your computer for free with WordPress Playground. All you need is Node.js 24.18 or later. No separate PHP or database installation required.', 'wporg' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:group {"className":"start-command"} -->
-<div class="wp-block-group start-command">
 <!-- wp:code {"className":"notranslate","style":{"border":{"radius":"5px"},"spacing":{"padding":{"top":"var:preset|spacing|10","right":"var:preset|spacing|10","bottom":"var:preset|spacing|10","left":"var:preset|spacing|10"}},"elements":{"link":{"color":{"text":"var:preset|color|white"}}}},"backgroundColor":"charcoal-3","textColor":"white","fontSize":"small"} -->
 <pre class="wp-block-code notranslate has-white-color has-charcoal-3-background-color has-text-color has-background has-link-color has-small-font-size" style="border-radius:5px;padding-top:var(--wp--preset--spacing--10);padding-right:var(--wp--preset--spacing--10);padding-bottom:var(--wp--preset--spacing--10);padding-left:var(--wp--preset--spacing--10)"><code>npx @wp-playground/cli@latest start</code></pre>
 <!-- /wp:code -->
-</div>
-<!-- /wp:group -->
 
 <!-- wp:paragraph -->
 <p><?php _e( '<a href="https://developer.wordpress.org/playground/developers/local-development/wp-playground-cli/">Playground CLI guide ↗</a>', 'wporg' ); ?></p>

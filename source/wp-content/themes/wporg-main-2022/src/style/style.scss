@@ -843,30 +843,3 @@ body .is-layout-constrained > .alignfull {
 		width: 100%;
 	}
 }
-
-.start-command {
-	position: relative;
-
-	&:has(button) .wp-block-code {
-		padding-inline-end: 44px !important;
-	}
-
-	button {
-		position: absolute;
-		inset-inline-end: 0;
-		top: 50%;
-		transform: translateY(-50%);
-		width: 44px;
-		height: 44px;
-		margin: 0;
-		border: 0;
-		background: transparent;
-		color: var(--wp--preset--color--white);
-		cursor: pointer;
-
-		&:hover,
-		&:focus-visible {
-			background: #ffffff20;
-		}
-	}
-}
