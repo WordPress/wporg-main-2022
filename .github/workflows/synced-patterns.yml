@@ -40,7 +40,8 @@ jobs:
 
       - name: Compare patterns with their pages
         run: |
-          CHANGED=$(git diff --name-only --diff-filter=AM HEAD^1 HEAD -- 'source/wp-content/themes/wporg-main-2022/patterns/*.php')
+          # Without rename detection, a renamed pattern is checked as a deletion and an addition.
+          CHANGED=$(git diff --name-only --no-renames --diff-filter=AMD HEAD^1 HEAD --'source/wp-content/themes/wporg-main-2022/patterns/*.php')
           rm -f env/export-failures.txt
           npm run build:patterns || true
           if [ ! -f env/export-failures.txt ]; then
@@ -55,7 +56,11 @@ jobs:
             if [ -z "$ID" ]; then
               continue
             fi
-            if grep -qxF "patterns/$NAME" env/export-failures.txt; then
+            # The export recreates a deleted pattern as an untracked file, which git diff doesn't show.
+            if ! git cat-file -e "HEAD:$FILE" 2>/dev/null; then
+              echo "::error file=$FILE::This pattern was deleted, but page $ID is still in env/page-manifest.json, so the next content sync would restore it. To remove the page, remove its manifest entry and template too."
+              STATUS=1
+            elif grep -qxF "patterns/$NAME" env/export-failures.txt; then
               echo "::error file=$FILE::Page $ID couldn't be exported to compare, see the errors above."
               STATUS=1
             elif ! git diff --quiet -- "$FILE"; then
