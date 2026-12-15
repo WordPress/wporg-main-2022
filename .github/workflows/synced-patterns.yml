@@ -59,7 +59,7 @@ jobs:
               echo "::error file=$FILE::Page $ID couldn't be exported to compare, see the errors above."
               STATUS=1
             elif ! git diff --quiet -- "$FILE"; then
-              echo "::error file=$FILE::This pattern doesn't match page $ID on wordpress.org, so the next content sync would revert it. Make the change in the editor instead: https://wordpress.org/wp-admin/post.php?post=$ID&action=edit. The content sync then updates this file."
+              echo "::error file=$FILE::This pattern doesn't match page $ID on wordpress.org, so the next content sync would revert it. Make the change in the editor instead: https://wordpress.org/wp-admin/post.php?post=$ID&action=edit. The content sync then updates this file. If this file came from the export, the page changed since: run npm run build:patterns again."
               git diff -- "$FILE"
               STATUS=1
             fi
