@@ -33,6 +33,8 @@ jobs:
 
       - name: Setup
         uses: ./.github/actions/setup
+        with:
+          playground: true
 
       # WordPress Playground, which runs the export, refuses to boot without built theme assets.
       - name: Build the theme

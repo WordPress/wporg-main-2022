@@ -55,6 +55,8 @@ jobs:
 
       - name: Setup
         uses: ./.github/actions/setup
+        with:
+          playground: true
 
       # Puppeteer downloads Chrome in its npm postinstall script, which is
       # skipped when node_modules is restored from cache, so the browser is
