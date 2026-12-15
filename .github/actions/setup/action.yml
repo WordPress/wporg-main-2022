@@ -6,10 +6,6 @@ inputs:
     description: "Skip PHP/Composer setup entirely, for jobs that only build JS/CSS."
     required: false
     default: "false"
-  playground:
-    description: "Cache the WordPress build that WordPress Playground boots, for jobs that run it."
-    required: false
-    default: "false"
 
 runs:
   using: "composite"
@@ -27,7 +23,7 @@ runs:
         php-version: "8.4"
 
     - name: Get cache day
-      if: inputs.skip-composer != 'true' || inputs.playground == 'true'
+      if: inputs.skip-composer != 'true'
       id: cache-day
       shell: bash
       run: echo "day=$(date +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
@@ -111,38 +107,3 @@ runs:
       if: inputs.skip-composer != 'true'
       shell: bash
       run: npm run setup:tools
-
-    - name: Get Playground versions
-      if: inputs.playground == 'true'
-      id: playground-versions
-      shell: bash
-      run: |
-        echo "php=$(jq -r .preferredVersions.php blueprint.json)" >> "$GITHUB_OUTPUT"
-        echo "wp=$(jq -r .preferredVersions.wp blueprint.json)" >> "$GITHUB_OUTPUT"
-
-    # Playground reuses a downloaded WordPress build for as long as the file
-    # exists, so the key rotates daily to keep the nightly at most a day old.
-    - name: Restore Playground's WordPress
-      if: inputs.playground == 'true'
-      id: playground-cache
-      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-      with:
-        path: ~/.wordpress-playground
-        key: playground-wp-${{ steps.playground-versions.outputs.wp }}-${{ steps.cache-day.outputs.day }}
-
-    # Boots Playground without mounts or a script of its own, only to download WordPress.
-    - name: Download Playground's WordPress
-      if: inputs.playground == 'true' && steps.playground-cache.outputs.cache-hit != 'true'
-      shell: bash
-      run: npx @wp-playground/cli php --php="$PHP_VERSION" --wp="$WP_VERSION" -- -r 'exit;'
-      env:
-        PHP_VERSION: ${{ steps.playground-versions.outputs.php }}
-        WP_VERSION: ${{ steps.playground-versions.outputs.wp }}
-
-    # Saved right after downloading, so nothing a job runs later can end up in the cache.
-    - name: Save Playground's WordPress
-      if: inputs.playground == 'true' && steps.playground-cache.outputs.cache-hit != 'true'
-      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-      with:
-        path: ~/.wordpress-playground
-        key: ${{ steps.playground-cache.outputs.cache-primary-key }}
