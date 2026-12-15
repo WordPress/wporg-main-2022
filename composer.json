@@ -107,7 +107,7 @@
 		}
 	],
 	"require-dev": {
-		"composer/installers": "~1.0",
+		"composer/installers": "^2.4",
 		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
 		"phpcompatibility/phpcompatibility-wp": "^3.0@alpha",
 		"phpunit/phpunit": "9.6.*",
