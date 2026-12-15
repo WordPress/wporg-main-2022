@@ -12,8 +12,8 @@
 <h1 class="wp-block-heading has-text-align-center has-heading-1-font-size"><?php esc_html_e( 'Get WordPress', 'wporg' ); ?></h1>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"className":"is-style-serif","style":{"typography":{"textAlign":"center"}},"fontSize":"heading-5"} -->
-<p class="has-text-align-center is-style-serif has-heading-5-font-size"><?php _e( 'Install WordPress on your own host, or <a href="https://wordpress.org/try/">try it in your browser</a>.', 'wporg' ); ?></p>
+<!-- wp:paragraph {"className":"is-style-serif","style":{"spacing":{"margin":{"top":"var:preset|spacing|10"}},"typography":{"textAlign":"center"}},"fontSize":"heading-5"} -->
+<p class="has-text-align-center is-style-serif has-heading-5-font-size" style="margin-top:var(--wp--preset--spacing--10)"><?php _e( 'Install WordPress on your own host, or <a href="https://wordpress.org/try/">try it in your browser</a>.', 'wporg' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","justifyContent":"center"}} -->
