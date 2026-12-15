@@ -41,7 +41,11 @@ Run all of these from the repo root, not from theme/plugin subfolders.
 The site is mid-migration. This mu-plugin decides per-request whether to serve the new block theme or fall back to the old `wporg`/`wporg-main` themes. New theme is the **default**; it downgrades for a hardcoded `$old_theme_pages` list and for non-front-page (Rosetta) sites. Note the different theme paths for `local` vs sandbox/production. When a page is migrated, remove it from that list.
 
 ### Pages are rendered from patterns, not stored content
-Front-end pages on wordpress.org render through PHP **patterns** in the theme's `patterns/` directory, so page content is tracked in version control. The authoring flow:
+Front-end pages on wordpress.org render through PHP **patterns** in the theme's `patterns/` directory, so page content is tracked in version control.
+
+**Page content changes start in the editor on wordpress.org, never in a pull request.** Every pattern listed in `env/page-manifest.json` is generated from its page, and its header links that page's editor. Don't hand-edit those files: the next content sync reverts the change, and the "Synced patterns" check (`synced-patterns.yml`) fails a pull request whose synced pattern doesn't match its page. Saving in the editor is safe: visitors keep seeing the deployed pattern until the synced one is merged and deployed. A pull request carries only what the editor can't: CSS in `src/style/style.scss`, templates, blocks, the manifest, or the export code.
+
+The authoring flow:
 
 1. An editor writes/edits the page in the WP admin (draft, then published).
 2. `env/page-manifest.json` maps each page: `slug` → `template` (`page-<slug>.html` in `templates/`) → `pattern` (`.php` in `patterns/`).
@@ -53,7 +57,8 @@ Adding a new page = publish it in the editor; the content-update workflow's `npm
 #### Gotchas
 
 - **Pattern strings are GlotPress translation sources.** The export wraps them in `esc_html_e()`/`_e()`, so any change to a string's wording or punctuation creates a new msgid and existing translations are lost until re-translated.
-- **The data flow is one-way: page content in the wordpress.org DB → pattern file.** The pattern file is what visitors see; the DB page is only the authoring source. Never edit a `patterns/*.php` file's content without also getting the same change into the page in the wp-admin editor — otherwise the next content sync silently reverts it.
+- **The data flow is one-way: page content in the wordpress.org DB → pattern file.** The pattern file is what visitors see; the DB page is only the authoring source. A synced pattern changes only through the export, after the page changed in the editor. Writing the change into the pattern first and "syncing the editor later" doesn't work: until the page matches, each sync reverts it.
+- **A content change that needs CSS goes in two pull requests, deployed together.** Make the content change in the editor and let the sync open its content PR. Put the CSS in a separate PR to trunk. Merge both, then deploy once, so the new markup and its CSS go live together.
 - **The "Sync page content" GitHub Action (`content-update.yml`, hourly + `workflow_dispatch`) runs the same export as `npm run build:patterns` in CI** and maintains a PR on the `automated/content-update` branch. Its `sync` job is read-only and saves caches only before any page content is processed (the setup action saves right after installing); the `publish` job, which has write access, just commits the artifact and runs no repo code — keep it that way. For content updates it's usually easier than exporting locally. Local `build:patterns` also pulls content from the *live* wordpress.org REST API, not the local DB.
 - **Never commit to the `automated/content-update` branch.** The sync rebuilds it from trunk every hour; template or manifest tweaks for a synced page go to trunk in a separate PR.
 - **Merging to trunk deploys nothing.** `build.yml` pushes the compiled theme to the `build` branch; a meta-team member must then run `bin/sync/main.sh` on their sandbox (SVN commit + deploy) before wordpress.org serves the change. If the live site doesn't reflect merged trunk, the deploy is the missing step — check the `build` branch content first to rule out CI.

@@ -183,6 +183,8 @@ If you want to test how the site looks with non-English content, you can do that
 
 The pages on the WordPress.org main site use patterns to render the page content, so that any changes are tracked [in version control](https://github.com/WordPress/wporg-main-2022/commits/trunk/source/wp-content/themes/wporg-main-2022/patterns). Each pattern is built from page content, so that authors can use the editor.
 
+Content changes always start in the editor, not in a pull request. The content sync overwrites each page’s pattern with the page content, so a change made only in the pattern is reverted, and the “Synced patterns” check fails pull requests that try. The header of each synced pattern links the page to edit.
+
 To add or update a page using the new redesign, you need someone with at least “editor” or “designer” access to the site, and someone from the meta team with commit access to dotorg. They don’t need to be the same person, one person can update the content, then the second can sync & deploy the change.
 
 ### Adding a new page
@@ -252,6 +254,8 @@ Locale sites follow on their own: about a minute after each change to the page, 
 Edit the page content, using the editor as on any other site.
 
 You can use the “Preview in new tab” to see your changes. Update the page to save your change. **It will not be visible on the front end yet.**
+
+If the new content needs CSS, add it to the theme’s `src/style/style.scss` in a separate pull request to `trunk`. Merge it together with the content pull request, so one deploy brings the markup and its CSS live together.
 
 2. Deploy the change to the site
 

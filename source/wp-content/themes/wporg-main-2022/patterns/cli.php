@@ -3,6 +3,9 @@
  * Title: WP-CLI
  * Slug: wporg-main-2022/cli
  * Inserter: no
+ *
+ * Generated from the page editor on wordpress.org. The content sync overwrites changes made here.
+ * Edit the page instead: https://wordpress.org/wp-admin/post.php?post=50655&action=edit
  */
 
 ?>

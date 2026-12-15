@@ -76,7 +76,7 @@ function generate_pattern( $url, $output_path, $add_title = null, $slug = '' ) {
 		$content = add_page_title( $content, $post->title->rendered );
 	}
 
-	$code = get_pattern_header( $post->title->rendered, $post->slug, $post->meta->advanced_seo_description ?? '' ) . replace_with_i18n( $content ) . "\n";
+	$code = get_pattern_header( $post->title->rendered, $post->slug, (int) $post->id, $post->meta->advanced_seo_description ?? '' ) . replace_with_i18n( $content ) . "\n";
 	validate_pattern_code( $code );
 
 	$bytes = file_put_contents( $output_path, $code );
@@ -95,10 +95,11 @@ function generate_pattern( $url, $output_path, $add_title = null, $slug = '' ) {
  *
  * @param string $title       Pattern title.
  * @param string $slug        Page slug.
+ * @param int    $page_id     ID of the page on wordpress.org, which the notice links to.
  * @param string $description Optional. The page's meta description, which the theme uses translated.
  * @return string PHP header.
  */
-function get_pattern_header( string $title, string $slug, string $description = '' ): string {
+function get_pattern_header( string $title, string $slug, int $page_id, string $description = '' ): string {
 	// One line inside the docblock; unlike removing `*/`, splitting it can't form a new one.
 	$title = str_replace( array( '*/', "\r", "\n" ), array( '* /', ' ', ' ' ), $title );
 
@@ -112,6 +113,9 @@ function get_pattern_header( string $title, string $slug, string $description = 
  * Title: {$title}
  * Slug: wporg-main-2022/{$slug}{$description}
  * Inserter: no
+ *
+ * Generated from the page editor on wordpress.org. The content sync overwrites changes made here.
+ * Edit the page instead: https://wordpress.org/wp-admin/post.php?post={$page_id}&action=edit
  */
 
 ?>

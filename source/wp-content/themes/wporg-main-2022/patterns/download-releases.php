@@ -3,6 +3,9 @@
  * Title: Release Archive
  * Slug: wporg-main-2022/releases
  * Inserter: no
+ *
+ * Generated from the page editor on wordpress.org. The content sync overwrites changes made here.
+ * Edit the page instead: https://wordpress.org/wp-admin/post.php?post=373&action=edit
  */
 
 ?>

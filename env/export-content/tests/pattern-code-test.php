@@ -23,7 +23,7 @@ class Pattern_Code_Test extends WP_UnitTestCase {
 	 */
 	public function data_valid_code(): array {
 		return array(
-			'header'          => array( get_pattern_header( 'About', 'about' ) ),
+			'header'          => array( get_pattern_header( 'About', 'about', 1 ) ),
 			'text'            => array( "<p><?php esc_html_e( 'It\\'s here.', 'wporg' ); ?></p>" ),
 			'markup in text'  => array( "<p><?php _e( 'A <a href=\"#\">link</a>.', 'wporg' ); ?></p>" ),
 			'double quotes'   => array( "<p><?php esc_html_e( \"It's here.\", 'wporg' ); ?></p>" ),
@@ -168,7 +168,7 @@ class Pattern_Code_Test extends WP_UnitTestCase {
 	 * @param string $expected Title in the header.
 	 */
 	public function test_header_title_is_one_line( string $title, string $expected ): void {
-		$header = get_pattern_header( $title, 'test' );
+		$header = get_pattern_header( $title, 'test', 1 );
 
 		$this->assertStringContainsString( " * Title: {$expected}\n * Slug:", $header );
 		$this->assertSame( 1, substr_count( $header, '*/' ) );
@@ -189,7 +189,7 @@ class Pattern_Code_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Test that WordPress reads the page's meta description as the pattern description, without breaking the docblock.
+	 * Test that WordPress reads the page's meta description as the pattern description, without breaking the docblock, and that the notice links the page's editor.
 	 *
 	 * @dataProvider data_header_descriptions
 	 *
@@ -197,7 +197,7 @@ class Pattern_Code_Test extends WP_UnitTestCase {
 	 * @param string $expected    Description WordPress reads from the header.
 	 */
 	public function test_header_description_is_read_by_wordpress( string $description, string $expected ): void {
-		$header = get_pattern_header( 'Download', 'download', $description );
+		$header = get_pattern_header( 'Download', 'download', 371, $description );
 		$file   = wp_tempnam( 'pattern' );
 		file_put_contents( $file, $header ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
 
@@ -206,12 +206,16 @@ class Pattern_Code_Test extends WP_UnitTestCase {
 			array(
 				'description' => 'Description',
 				'slug'        => 'Slug',
+				'inserter'    => 'Inserter',
 			)
 		);
 		wp_delete_file( $file );
 
 		$this->assertSame( $expected, $data['description'] );
 		$this->assertSame( 'wporg-main-2022/download', $data['slug'] );
+		// The notice after the headers must not run into the last one.
+		$this->assertSame( 'no', $data['inserter'] );
+		$this->assertStringContainsString( 'https://wordpress.org/wp-admin/post.php?post=371&action=edit', $header );
 		validate_pattern_code( $header );
 	}
 
@@ -240,6 +244,7 @@ class Pattern_Code_Test extends WP_UnitTestCase {
 	public function test_generate_pattern_writes_php_like_markup_as_comments( string $markup, string $expected ): void {
 		$response = static function () use ( $markup ): array {
 			$post = array(
+				'id'          => 1,
 				'slug'        => 'test',
 				'title'       => array( 'rendered' => 'Test' ),
 				'content'     => array( 'protected' => false ),
@@ -280,6 +285,7 @@ class Pattern_Code_Test extends WP_UnitTestCase {
 	public function test_generate_pattern_rejects_renamed_page(): void {
 		$response = static function (): array {
 			$post = array(
+				'id'          => 1,
 				'slug'        => 'new-slug',
 				'title'       => array( 'rendered' => 'Test' ),
 				'content'     => array( 'protected' => false ),
@@ -330,6 +336,7 @@ class Pattern_Code_Test extends WP_UnitTestCase {
 	public function test_generate_pattern_rejects_protected_page( array $content ): void {
 		$response = static function () use ( $content ): array {
 			$post = array(
+				'id'          => 1,
 				'slug'        => 'secret',
 				'title'       => array( 'rendered' => 'Secret' ),
 				'content'     => $content,

@@ -4,6 +4,9 @@
  * Slug: wporg-main-2022/design
  * Description: The tokens, components, and patterns behind the WordPress admin. Build interfaces that match WordPress, adapt to any theme, and stay accessible by default.
  * Inserter: no
+ *
+ * Generated from the page editor on wordpress.org. The content sync overwrites changes made here.
+ * Edit the page instead: https://wordpress.org/wp-admin/post.php?post=54045&action=edit
  */
 
 ?>
