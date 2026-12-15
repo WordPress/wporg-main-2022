@@ -129,11 +129,7 @@
 <div class="wp-block-columns alignwide"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:heading {"fontSize":"heading-2"} -->
 <h2 class="wp-block-heading has-heading-2-font-size"><?php esc_html_e( "What's next?", 'wporg' ); ?></h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"is-style-short-text"} -->
-<p class="is-style-short-text"><?php esc_html_e( 'If you need help getting started, these resources can help you find your way.', 'wporg' ); ?></p>
-<!-- /wp:paragraph --></div>
+<!-- /wp:heading --></div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
