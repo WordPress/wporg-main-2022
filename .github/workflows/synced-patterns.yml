@@ -42,8 +42,15 @@ jobs:
         run: |
           # Without rename detection, a renamed pattern is checked as a deletion and an addition.
           CHANGED=$(git diff --name-only --no-renames --diff-filter=AMD HEAD^1 HEAD -- 'source/wp-content/themes/wporg-main-2022/patterns/*.php')
+          # Exports only the pages whose patterns changed, instead of every page in the manifest.
+          NAMES=$(for FILE in $CHANGED; do basename "$FILE"; done | jq -R . | jq -s .)
+          jq --argjson names "$NAMES" '[.[] | select((.pattern // (.slug + ".php")) as $name | $names | index($name))]' env/page-manifest.json > env/changed-pages.json
+          if [ "$(jq length env/changed-pages.json)" -eq 0 ]; then
+            echo "The pull request changes no synced patterns."
+            exit 0
+          fi
           rm -f env/export-failures.txt
-          npm run build:patterns || true
+          npm run playground -- php -- /wordpress/env/export-content/playground.php /wordpress/env/changed-pages.json || true
           if [ ! -f env/export-failures.txt ]; then
             echo "::error::The export didn't finish."
             exit 1
