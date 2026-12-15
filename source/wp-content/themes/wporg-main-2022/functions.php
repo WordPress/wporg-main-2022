@@ -52,6 +52,11 @@ function enqueue_assets() {
 	);
 	wp_style_add_data( 'wporg-main-2022-style', 'rtl', 'replace' );
 
+	if ( is_page( 'download' ) ) {
+		wp_enqueue_script( 'wporg-download', get_theme_file_uri( '/js/download.js' ), array( 'wp-a11y', 'wp-i18n' ), filemtime( __DIR__ . '/js/download.js' ), true );
+		wp_set_script_translations( 'wporg-download', 'wporg' );
+	}
+
 	if ( is_page( 'stats' ) ) {
 		wp_enqueue_script(
 			'chartjs',
