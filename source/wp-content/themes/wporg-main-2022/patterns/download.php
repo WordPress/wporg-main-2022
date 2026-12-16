@@ -15,7 +15,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-serif","style":{"spacing":{"margin":{"top":"var:preset|spacing|10"}},"typography":{"textAlign":"center"}},"fontSize":"heading-5"} -->
-<p class="has-text-align-center is-style-serif has-heading-5-font-size" style="margin-top:var(--wp--preset--spacing--10)"><?php _e( 'Install WordPress on your own host, or <a href="https://wordpress.org/try/">try it in your browser</a>.', 'wporg' ); ?></p>
+<p class="has-text-align-center is-style-serif has-heading-5-font-size" style="margin-top:var(--wp--preset--spacing--10)"><?php _e( 'Install WordPress on your own host, or <a href="https://wordpress.org/try/" rel="noreferrer noopener" target="_blank">try it in your browser</a>.', 'wporg' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","justifyContent":"center"}} -->
@@ -57,12 +57,18 @@
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline","textColor":"blue-1"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link has-blue-1-color has-text-color wp-element-button" href="<?php echo esc_url( __( 'https://developer.wordpress.org/advanced-administration/before-install/howto-install/', 'wporg' ) ); ?>"><?php esc_html_e( 'Installation guide', 'wporg' ); ?></a></div>
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link has-blue-1-color has-text-color wp-element-button" href="<?php echo esc_url( __( 'https://wordpress.org/hosting/', 'wporg' ) ); ?>"><?php esc_html_e( 'See recommended hosts', 'wporg' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
 
-<!-- wp:navigation {"layout":{"type":"flex","justifyContent":"center"},"ref":17028,"textColor":"blueberry-1","overlayMenu":"never","className":"is-style-dots","style":{"spacing":{"blockGap":"0px"}},"fontSize":"small","menuSlug":"download"} /--></div>
+<!-- wp:navigation {"layout":{"type":"flex","justifyContent":"center"},"textColor":"blueberry-1","overlayMenu":"never","className":"is-style-dots","style":{"spacing":{"blockGap":"0px"}},"fontSize":"small","ariaLabel":"Download resources"} -->
+<!-- wp:navigation-link {"label":"<?php esc_html_e( 'Installation guide', 'wporg' ); ?>","url":"https://developer.wordpress.org/advanced-administration/before-install/howto-install/","kind":"custom","isTopLevelLink":true} /-->
+<!-- wp:navigation-link {"label":"<?php esc_html_e( 'Releases', 'wporg' ); ?>","url":"https://wordpress.org/download/releases/","kind":"custom","isTopLevelLink":true} /-->
+<!-- wp:navigation-link {"label":"<?php esc_html_e( 'Nightly', 'wporg' ); ?>","url":"https://wordpress.org/download/beta-nightly/","kind":"custom","isTopLevelLink":true} /-->
+<!-- wp:navigation-link {"label":"<?php esc_html_e( 'Counter', 'wporg' ); ?>","url":"https://wordpress.org/download/counter/","kind":"custom","isTopLevelLink":true} /-->
+<!-- wp:navigation-link {"label":"<?php esc_html_e( 'Source', 'wporg' ); ?>","url":"https://wordpress.org/download/source/","kind":"custom","isTopLevelLink":true} /-->
+<!-- /wp:navigation --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"align":"full","layout":{"type":"constrained"}} -->
@@ -187,4 +193,3 @@
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
-
