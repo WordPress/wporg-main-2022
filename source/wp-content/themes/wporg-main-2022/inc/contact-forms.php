@@ -26,7 +26,7 @@ function allow_contact_form_export( array $block_names ): array {
 
 	return array_merge(
 		$block_names,
-		array( 'jetpack/contact-form', 'jetpack/field-*', 'jetpack/fieldset-*', 'jetpack/form-*', 'jetpack/input', 'jetpack/input-*', 'jetpack/label', 'jetpack/option', 'jetpack/options', 'jetpack/phone-input', 'jetpack/dropzone', 'jetpack/button' )
+		array( 'jetpack/contact-form', 'jetpack/field-*', 'jetpack/fieldset-*', 'jetpack/form-*', 'jetpack/input', 'jetpack/input-*', 'jetpack/label', 'jetpack/option', 'jetpack/options', 'jetpack/dropzone', 'jetpack/button' )
 	);
 }
 add_filter( 'allow_raw_block_export', __NAMESPACE__ . '\allow_contact_form_export' );

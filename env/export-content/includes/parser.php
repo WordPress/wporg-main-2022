@@ -60,7 +60,6 @@ class BlockParser {
 			'jetpack/contact-form' => new Parsers\AttributeParser( array( 'subject', 'customThankyouHeading', 'customThankyouMessage' ) ),
 			'jetpack/label'        => new Parsers\AttributeParser( array( 'label', 'placeholder', 'requiredText' ) ),
 			'jetpack/input'        => new Parsers\AttributeParser( array( 'placeholder' ) ),
-			'jetpack/phone-input'  => new Parsers\AttributeParser( array( 'placeholder' ) ),
 			'jetpack/option'       => new Parsers\AttributeParser( array( 'label', 'placeholder' ) ),
 			'jetpack/button'       => new Parsers\AttributeParser( array( 'text' ) ),
 		);
