@@ -144,6 +144,11 @@ class BlockParser_Test extends WP_UnitTestCase {
 				"<!-- wp:paragraph -->\n<p><?php esc_html_e( 'One.', 'wporg' ); ?></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p><?php esc_html_e( 'Two.', 'wporg' ); ?></p>\n<!-- /wp:paragraph -->",
 			),
 			array(
+				// Jetpack contact form, whose text is in block attributes.
+				"<!-- wp:jetpack/contact-form {\"subject\":\"Partnership request\"} -->\n<div class=\"wp-block-jetpack-contact-form\"><!-- wp:jetpack/field-name {\"required\":true} -->\n<div><!-- wp:jetpack/label {\"label\":\"Name\"} /--></div>\n<!-- /wp:jetpack/field-name -->\n\n<!-- wp:jetpack/button {\"element\":\"button\",\"text\":\"Send\"} /--></div>\n<!-- /wp:jetpack/contact-form -->",
+				"<!-- wp:jetpack/contact-form {\"subject\":\"<?php esc_html_e( 'Partnership request', 'wporg' ); ?>\"} -->\n<div class=\"wp-block-jetpack-contact-form\"><!-- wp:jetpack/field-name {\"required\":true} -->\n<div><!-- wp:jetpack/label {\"label\":\"<?php esc_html_e( 'Name', 'wporg' ); ?>\"} /--></div>\n<!-- /wp:jetpack/field-name -->\n\n<!-- wp:jetpack/button {\"element\":\"button\",\"text\":\"<?php esc_html_e( 'Send', 'wporg' ); ?>\"} /--></div>\n<!-- /wp:jetpack/contact-form -->",
+			),
+			array(
 				// Image block with an alt.
 				"<!-- wp:image {\"width\":150,\"height\":45,\"linkDestination\":\"custom\"} -->\n<figure class=\"wp-block-image is-resized\"><a href=\"#\"><img src=\"./badge-apple.png\" alt=\"Download on the Apple App Store\" width=\"150\" height=\"45\" /></a></figure>\n<!-- /wp:image -->",
 				"<!-- wp:image {\"width\":150,\"height\":45,\"linkDestination\":\"custom\"} -->\n<figure class=\"wp-block-image is-resized\"><a href=\"#\"><img src=\"./badge-apple.png\" alt=\"<?php esc_attr_e( 'Download on the Apple App Store', 'wporg' ); ?>\" width=\"150\" height=\"45\" /></a></figure>\n<!-- /wp:image -->",

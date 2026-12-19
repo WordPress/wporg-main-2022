@@ -8,6 +8,7 @@ declare( strict_types = 1 );
 use function WordPress_org\Main_2022\ExportToPatterns\generate_pattern;
 use function WordPress_org\Main_2022\ExportToPatterns\get_pattern_header;
 use function WordPress_org\Main_2022\ExportToPatterns\replace_with_i18n;
+use function WordPress_org\Main_2022\ExportToPatterns\validate_page_content;
 use function WordPress_org\Main_2022\ExportToPatterns\validate_pattern_code;
 
 require_once dirname( __DIR__ ) . '/includes/utils.php';
@@ -363,5 +364,43 @@ class Pattern_Code_Test extends WP_UnitTestCase {
 			remove_filter( 'pre_http_request', $response );
 			wp_delete_file( $file );
 		}
+	}
+
+	/**
+	 * Test that a contact form that leaves responses to the page author can be exported.
+	 */
+	public function test_page_content_with_contact_form_is_valid(): void {
+		$content = '<!-- wp:jetpack/contact-form {"subject":"Hello","mailpoet":{"listId":null}} --><div class="wp-block-jetpack-contact-form"><!-- wp:jetpack/field-name --><div><!-- wp:jetpack/label {"label":"Name"} /--></div><!-- /wp:jetpack/field-name --></div><!-- /wp:jetpack/contact-form -->';
+
+		validate_page_content( $content );
+
+		$this->addToAssertionCount( 1 );
+	}
+
+	/**
+	 * Data provider for page content the export must not publish.
+	 *
+	 * @return array
+	 */
+	public function data_unpublishable_page_content(): array {
+		return array(
+			'disallowed block notice' => array( '<p>Post contains a disallowed block jetpack/contact-form</p>', 'uses the jetpack/contact-form block' ),
+			'recipient'               => array( '<!-- wp:jetpack/contact-form {"to":"team@example.org"} /-->', 'sets to,' ),
+			'nested webhook'          => array( '<!-- wp:group --><div class="wp-block-group"><!-- wp:jetpack/contact-form {"webhooks":[{"url":"https://example.org/hook"}]} /--></div><!-- /wp:group -->', 'sets webhooks,' ),
+		);
+	}
+
+	/**
+	 * Test that content wordpress.org withheld, and forms that say where responses go, aren't published.
+	 *
+	 * @dataProvider data_unpublishable_page_content
+	 *
+	 * @param string $content Raw page content.
+	 * @param string $message Part of the expected error.
+	 */
+	public function test_page_content_is_not_published( string $content, string $message ): void {
+		$this->expectExceptionMessage( $message );
+
+		validate_page_content( $content );
 	}
 }

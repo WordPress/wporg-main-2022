@@ -70,6 +70,8 @@ function generate_pattern( $url, $output_path, $add_title = null, $slug = '' ) {
 		throw new Exception( esc_html( "The page at {$url} has no title. Set one in the editor.\n" ) );
 	}
 
+	validate_page_content( $post->content_raw );
+
 	// Pattern files are PHP, so `<?` in content becomes the comment browsers parse it as (e.g. XML prologs).
 	$content = str_replace( '<?', '&lt;?', preg_replace( '/<\?([^<>]*)>/', '<!--?$1-->', $post->content_raw ) );
 	if ( $add_title ?? ! has_h1( $content ) ) {
@@ -88,6 +90,59 @@ function generate_pattern( $url, $output_path, $add_title = null, $slug = '' ) {
 	}
 
 	return $post;
+}
+
+/**
+ * Make sure page content can be published in a pattern.
+ *
+ * @throws Exception If wordpress.org withheld the content, or a contact form sets where its responses go.
+ *
+ * @param string $content Raw block content of the page.
+ */
+function validate_page_content( string $content ): void {
+	// wordpress.org sends this notice instead of the content when the page uses a block its export doesn't allow.
+	if ( preg_match( '#^<p>Post contains a disallowed block ([^<]+)</p>$#', trim( $content ), $matches ) ) {
+		throw new Exception( esc_html( "The page uses the {$matches[1]} block, which wordpress.org doesn’t export.\n" ) );
+	}
+
+	$setting = find_form_destination( parse_blocks( $content ) );
+	if ( $setting ) {
+		throw new Exception( esc_html( "The page’s contact form sets {$setting}, which the public pattern would include. Remove it in the form’s settings: responses then go to the page author.\n" ) );
+	}
+}
+
+/**
+ * Find a contact form setting that says where responses go, such as recipient addresses or webhooks.
+ *
+ * @param array $blocks Parsed blocks.
+ * @return string The first such setting, or an empty string.
+ */
+function find_form_destination( array $blocks ): string {
+	foreach ( $blocks as $block ) {
+		if ( 'jetpack/contact-form' === $block['blockName'] ) {
+			foreach ( array( 'to', 'notificationRecipients', 'webhooks', 'salesforceData', 'mailpoet', 'hostingerReach' ) as $name ) {
+				// Unset values are stored as empty strings, nulls, or objects of them.
+				$values = (array) ( $block['attrs'][ $name ] ?? array() );
+				$is_set = false;
+				array_walk_recursive(
+					$values,
+					static function ( $value ) use ( &$is_set ): void {
+						$is_set = $is_set || ( null !== $value && '' !== $value );
+					}
+				);
+				if ( $is_set ) {
+					return $name;
+				}
+			}
+		}
+
+		$setting = find_form_destination( $block['innerBlocks'] );
+		if ( $setting ) {
+			return $setting;
+		}
+	}
+
+	return '';
 }
 
 /**
