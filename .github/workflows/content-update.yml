@@ -106,6 +106,13 @@ jobs:
                 fi
               done < env/export-failures.txt
             fi
+            # A new page that failed has no pattern, so it stays out of the manifest until it exports.
+            while read -r FILE || [ -n "$FILE" ]; do
+              if [[ "$FILE" == patterns/* && ! -e "source/wp-content/themes/wporg-main-2022/$FILE" ]]; then
+                jq --tab --arg pattern "${FILE#patterns/}" 'map(select((.pattern // (.slug + ".php")) != $pattern))' env/page-manifest.json > env/page-manifest.json.tmp
+                mv env/page-manifest.json.tmp env/page-manifest.json
+              fi
+            done < env/export-failures.txt
           fi
           # Lists new patterns too, so pages added to the manifest get screenshots.
           {

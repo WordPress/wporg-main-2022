@@ -70,6 +70,11 @@ function generate_pattern( $url, $output_path, $add_title = null, $slug = '' ) {
 		throw new Exception( esc_html( "The page at {$url} has no title. Set one in the editor.\n" ) );
 	}
 
+	// wordpress.org sends this notice instead of the content when the page uses a block its export doesn't allow.
+	if ( preg_match( '#^<p>Post contains a disallowed block ([^<]+)</p>$#', trim( $post->content_raw ), $matches ) ) {
+		throw new Exception( esc_html( "The page uses the {$matches[1]} block, which wordpress.org doesn’t export.\n" ) );
+	}
+
 	// Pattern files are PHP, so `<?` in content becomes the comment browsers parse it as (e.g. XML prologs).
 	$content = str_replace( '<?', '&lt;?', preg_replace( '/<\?([^<>]*)>/', '<!--?$1-->', $post->content_raw ) );
 	if ( $add_title ?? ! has_h1( $content ) ) {
