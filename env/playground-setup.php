@@ -21,6 +21,11 @@ foreach ( $playground_plugins as $playground_plugin ) {
 	}
 }
 
+// Offline, Jetpack turns on no modules, so pages with contact forms would render without their fields.
+if ( class_exists( 'Jetpack' ) ) {
+	Jetpack::activate_module( 'contact-form', false, false );
+}
+
 $theme = wp_get_theme( 'wporg-main-2022' );
 if ( $theme->exists() && ! $theme->errors() ) {
 	switch_theme( 'wporg-main-2022' );

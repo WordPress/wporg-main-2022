@@ -4,6 +4,9 @@ root=$( dirname $( wp config path ) )
 
 wp theme activate wporg-main-2022
 
+# Offline, Jetpack turns on no modules, so pages with contact forms would render without their fields.
+wp eval "Jetpack::activate_module( 'contact-form', false, false );"
+
 wp rewrite structure '/%year%/%monthnum%/%postname%/'
 wp rewrite flush --hard
 
