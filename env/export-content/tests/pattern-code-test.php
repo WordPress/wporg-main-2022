@@ -8,7 +8,6 @@ declare( strict_types = 1 );
 use function WordPress_org\Main_2022\ExportToPatterns\generate_pattern;
 use function WordPress_org\Main_2022\ExportToPatterns\get_pattern_header;
 use function WordPress_org\Main_2022\ExportToPatterns\replace_with_i18n;
-use function WordPress_org\Main_2022\ExportToPatterns\validate_page_content;
 use function WordPress_org\Main_2022\ExportToPatterns\validate_pattern_code;
 
 require_once dirname( __DIR__ ) . '/includes/utils.php';
@@ -367,11 +366,39 @@ class Pattern_Code_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Test that the notice wordpress.org sends instead of withheld content isn't published as the page.
+	 * Test that the notice wordpress.org sends instead of withheld content isn't written as the page's pattern.
+	 *
+	 * The response fakes the wordpress.org export endpoint, as it answers for a page with a block it doesn't allow.
 	 */
-	public function test_withheld_page_content_is_not_published(): void {
-		$this->expectExceptionMessage( 'uses the jetpack/contact-form block' );
+	public function test_generate_pattern_rejects_withheld_content(): void { // phpcs:ignore TestValue.PHPUnit.NearDuplicateMethods -- Follows the renamed-page test's shape; merging them would rewrite a test outside this change.
+		$response = static function (): array {
+			$post = array(
+				'id'          => 55121,
+				'slug'        => 'data-partnerships',
+				'title'       => array( 'rendered' => 'AI and data partnerships' ),
+				'content'     => array( 'protected' => false ),
+				'content_raw' => '<p>Post contains a disallowed block jetpack/contact-form</p>',
+			);
 
-		validate_page_content( '<p>Post contains a disallowed block jetpack/contact-form</p>' );
+			return array(
+				'headers'  => array(),
+				'body'     => wp_json_encode( array( $post ) ),
+				'response' => array(
+					'code'    => 200,
+					'message' => 'OK',
+				),
+				'cookies'  => array(),
+			);
+		};
+		$file     = wp_tempnam( 'pattern' );
+
+		add_filter( 'pre_http_request', $response );
+		try {
+			$this->expectExceptionMessage( 'uses the jetpack/contact-form block' );
+			generate_pattern( 'https://example.org/', $file, null, 'data-partnerships' );
+		} finally {
+			remove_filter( 'pre_http_request', $response );
+			wp_delete_file( $file );
+		}
 	}
 }

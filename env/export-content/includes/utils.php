@@ -70,7 +70,10 @@ function generate_pattern( $url, $output_path, $add_title = null, $slug = '' ) {
 		throw new Exception( esc_html( "The page at {$url} has no title. Set one in the editor.\n" ) );
 	}
 
-	validate_page_content( $post->content_raw );
+	// wordpress.org sends this notice instead of the content when the page uses a block its export doesn't allow.
+	if ( preg_match( '#^<p>Post contains a disallowed block ([^<]+)</p>$#', trim( $post->content_raw ), $matches ) ) {
+		throw new Exception( esc_html( "The page uses the {$matches[1]} block, which wordpress.org doesn’t export.\n" ) );
+	}
 
 	// Pattern files are PHP, so `<?` in content becomes the comment browsers parse it as (e.g. XML prologs).
 	$content = str_replace( '<?', '&lt;?', preg_replace( '/<\?([^<>]*)>/', '<!--?$1-->', $post->content_raw ) );
@@ -90,20 +93,6 @@ function generate_pattern( $url, $output_path, $add_title = null, $slug = '' ) {
 	}
 
 	return $post;
-}
-
-/**
- * Make sure wordpress.org sent the page content.
- *
- * @throws Exception If wordpress.org withheld the content.
- *
- * @param string $content Raw block content of the page.
- */
-function validate_page_content( string $content ): void {
-	// wordpress.org sends this notice instead of the content when the page uses a block its export doesn't allow.
-	if ( preg_match( '#^<p>Post contains a disallowed block ([^<]+)</p>$#', trim( $content ), $matches ) ) {
-		throw new Exception( esc_html( "The page uses the {$matches[1]} block, which wordpress.org doesn’t export.\n" ) );
-	}
 }
 
 /**
