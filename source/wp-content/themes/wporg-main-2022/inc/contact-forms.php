@@ -26,7 +26,7 @@ function allow_contact_form_export( array $block_names ): array {
 
 	return array_merge(
 		$block_names,
-		array( 'jetpack/contact-form', 'jetpack/field-*', 'jetpack/fieldset-*', 'jetpack/form-*', 'jetpack/input', 'jetpack/input-*', 'jetpack/label', 'jetpack/option', 'jetpack/options', 'jetpack/dropzone', 'jetpack/button' )
+		array( 'jetpack/contact-form', 'jetpack/field-*', 'jetpack/fieldset-*', 'jetpack/form-*', 'jetpack/input', 'jetpack/input-*', 'jetpack/label', 'jetpack/option', 'jetpack/options', 'jetpack/phone-input', 'jetpack/dropzone', 'jetpack/button' )
 	);
 }
 add_filter( 'allow_raw_block_export', __NAMESPACE__ . '\allow_contact_form_export' );
@@ -41,13 +41,13 @@ function get_form_destination( array $blocks ): string {
 	foreach ( $blocks as $block ) {
 		if ( 'jetpack/contact-form' === $block['blockName'] ) {
 			foreach ( array( 'to', 'notificationRecipients', 'webhooks', 'salesforceData', 'mailpoet', 'hostingerReach' ) as $name ) {
-				// Unset values are stored as empty strings, nulls, or objects of them.
+				// Unset values are stored as empty strings, nulls, false toggles, or objects of them.
 				$values = (array) ( $block['attrs'][ $name ] ?? array() );
 				$is_set = false;
 				array_walk_recursive(
 					$values,
 					static function ( $value ) use ( &$is_set ): void {
-						$is_set = $is_set || ( null !== $value && '' !== $value );
+						$is_set = $is_set || ! in_array( $value, array( null, '', false ), true );
 					}
 				);
 				if ( $is_set ) {

@@ -23,6 +23,7 @@ class Contact_Forms_Test extends WP_UnitTestCase {
 	public function data_form_export(): array {
 		return array(
 			'responses to page author' => array( '<!-- wp:jetpack/contact-form {"subject":"Hello","mailpoet":{"listId":null}} --><div class="wp-block-jetpack-contact-form"><!-- wp:jetpack/field-name --><div><!-- wp:jetpack/label {"label":"Name"} /--></div><!-- /wp:jetpack/field-name --></div><!-- /wp:jetpack/contact-form -->', true ),
+			'integrations turned off'  => array( '<!-- wp:jetpack/contact-form {"salesforceData":{"organizationId":"","sendToSalesforce":false},"mailpoet":{"listId":null,"listName":null,"enabledForForm":false}} /-->', true ),
 			'recipient'                => array( '<!-- wp:jetpack/contact-form {"to":"team@example.org"} /-->', false ),
 			'nested webhook'           => array( '<!-- wp:group --><div class="wp-block-group"><!-- wp:jetpack/contact-form {"webhooks":[{"url":"https://example.org/hook"}]} /--></div><!-- /wp:group -->', false ),
 		);
