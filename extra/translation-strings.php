@@ -9,6 +9,8 @@
  * ⚠️ Do not require or include this file anywhere.
  */
 
+__( 'AI and data partnerships', 'wporg' );
+__( 'AI companies that crawl WordPress.org can ask here for access that works better for them and doesn’t strain the site, and help support WordPress.', 'wporg' );
 __( 'WordPress 7.2', 'wporg' );
 __( 'Design', 'wporg' );
 __( 'The tokens, components, and patterns behind the WordPress admin. Build interfaces that match WordPress, adapt to any theme, and stay accessible by default.', 'wporg' );
