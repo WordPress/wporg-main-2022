@@ -290,5 +290,11 @@
 		"slug": "7-2",
 		"pattern": "download-releases-7-2.php",
 		"template": "page-7-2.html"
+	},
+	{
+		"id": 55121,
+		"slug": "data-partnerships",
+		"pattern": "data-partnerships.php",
+		"template": "page-data-partnerships.html"
 	}
 ]
