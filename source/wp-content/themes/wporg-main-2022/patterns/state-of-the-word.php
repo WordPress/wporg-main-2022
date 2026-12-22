@@ -9,14 +9,14 @@
  */
 
 ?>
-<!-- wp:cover {"url":"https://wordpress.org/files/2025/10/Main-Banner-_-temporary-1.png","id":48127,"dimRatio":0,"isUserOverlayColor":true,"minHeight":430,"minHeightUnit":"px","sizeSlug":"full","metadata":{"blockVisibility":false},"align":"full","layout":{"type":"constrained"}} -->
-<div class="wp-block-cover alignfull" style="min-height:430px"><img alt="" class="wp-block-cover__image-background wp-image-48127 size-full" data-object-fit="cover" src="https://wordpress.org/files/2025/10/Main-Banner-_-temporary-1.png"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:image {"id":48121,"width":"300px","sizeSlug":"full","linkDestination":"none","align":"center"} -->
+<!-- wp:cover {"url":"https://wordpress.org/files/2025/10/Main-Banner-_-temporary-1.png","id":48127,"dimRatio":0,"isUserOverlayColor":true,"sizeSlug":"full","metadata":{"blockVisibility":false},"align":"full","style":{"dimensions":{"minHeight":"430px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-cover alignfull" style="min-height:430px"><img alt="" class="wp-block-cover__image-background wp-image-48127 size-full" src="https://wordpress.org/files/2025/10/Main-Banner-_-temporary-1.png"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:image {"id":48121,"width":"300px","sizeSlug":"full","linkDestination":"none","align":"center"} -->
 <figure class="wp-block-image aligncenter size-full is-resized"><img alt="" class="wp-image-48121" src="https://wordpress.org/files/2025/10/logo-outline.png" style="width:300px;height:auto"></figure>
 <!-- /wp:image --></div></div>
 <!-- /wp:cover -->
 
-<!-- wp:cover {"url":"https://wordpress.org/files/2026/08/sotw-2026-hero-image-2-scaled.png","id":53011,"dimRatio":50,"customOverlayColor":"#010104","isUserOverlayColor":false,"minHeight":220,"minHeightUnit":"px","sizeSlug":"full","align":"full","layout":{"type":"constrained"}} -->
-<div class="wp-block-cover alignfull" style="min-height:220px"><img alt="" class="wp-block-cover__image-background wp-image-53011 size-full" data-object-fit="cover" src="https://wordpress.org/files/2026/08/sotw-2026-hero-image-2-scaled.png"><span aria-hidden="true" class="wp-block-cover__background has-background-dim" style="background-color:#010104"></span><div class="wp-block-cover__inner-container"><!-- wp:image {"id":53012,"width":"140px","sizeSlug":"full","linkDestination":"none","align":"center"} -->
+<!-- wp:cover {"url":"https://wordpress.org/files/2026/08/sotw-2026-hero-image-2-scaled.png","id":53011,"dimRatio":50,"customOverlayColor":"#010104","isUserOverlayColor":false,"sizeSlug":"full","align":"full","style":{"dimensions":{"minHeight":"220px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-cover alignfull" style="min-height:220px"><img alt="" class="wp-block-cover__image-background wp-image-53011 size-full" src="https://wordpress.org/files/2026/08/sotw-2026-hero-image-2-scaled.png"><span aria-hidden="true" class="wp-block-cover__background has-background-dim" style="background-color:#010104"></span><div class="wp-block-cover__inner-container"><!-- wp:image {"id":53012,"width":"140px","sizeSlug":"full","linkDestination":"none","align":"center"} -->
 <figure class="wp-block-image aligncenter size-full is-resized"><img alt="" class="wp-image-53012" src="https://wordpress.org/files/2026/08/WordPress-Logo.png" style="width:140px;height:auto"></figure>
 <!-- /wp:image --></div></div>
 <!-- /wp:cover -->
@@ -36,10 +36,38 @@
 
 <!-- wp:group {"metadata":{"name":"Details"},"style":{"border":{"width":"0px","style":"none"},"spacing":{"blockGap":"var:preset|spacing|10"}},"fontFamily":"eb-garamond","layout":{"type":"constrained"},"blockVisibility":{"hideBlock":false}} -->
 <div class="wp-block-group has-eb-garamond-font-family" style="border-style:none;border-width:0px"><!-- wp:heading {"style":{"spacing":{"padding":{"top":"var:preset|spacing|20","bottom":"var:preset|spacing|20"}},"border":{"top":{"width":"0px","style":"none"}}},"fontFamily":"eb-garamond"} -->
-<h2 class="wp-block-heading has-eb-garamond-font-family" style="border-top-style:none;border-top-width:0px;padding-top:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--20)"><?php esc_html_e( 'State of the Word 2026', 'wporg' ); ?></h2>
+<h2 class="wp-block-heading has-eb-garamond-font-family" style="border-top-style:none;border-top-width:0px;padding-top:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--20)"><?php esc_html_e( 'State of the Word Wrapped 2026', 'wporg' ); ?></h2>
+<!-- /wp:heading -->
+
+<!-- wp:image {"id":55117,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-55117" src="https://wordpress.org/files/2026/12/sotw-26-first-post-16x9-texture_snow-1024x576.png"></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3,"style":{"spacing":{"padding":{"top":"var:preset|spacing|20","bottom":"var:preset|spacing|20"}},"border":{"top":{"width":"0px","style":"none"}}},"fontFamily":"eb-garamond"} -->
+<h3 class="wp-block-heading has-eb-garamond-font-family" style="border-top-style:none;border-top-width:0px;padding-top:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--20)"><?php esc_html_e( 'Back to our publishing roots.', 'wporg' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"fontSize":"medium"} -->
+<p class="has-medium-font-size"><?php esc_html_e( "Every year, WordPress reflects on the progress of the WordPress project, celebrates the community behind it, and shares a look at what's ahead for the open web.", 'wporg' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"fontSize":"medium"} -->
+<p class="has-medium-font-size"><?php esc_html_e( "This year, we're putting it in writing.", 'wporg' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"fontSize":"medium"} -->
+<p class="has-medium-font-size"><?php esc_html_e( 'After a year full of hard work and amazing accomplishments, including three major releases, hundreds of contributors from around the world, and five security releases over 62 days. It’s been quite a year for WordPress, and there’s plenty to share.', 'wporg' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"fontSize":"medium"} -->
+<p class="has-medium-font-size"><?php esc_html_e( 'A little reflection, a look ahead, and, of course, a little jazz.', 'wporg' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"fontSize":"medium"} -->
+<p class="has-medium-font-size"><strong><?php esc_html_e( 'Coming soon, so watch this space. ', 'wporg' ); ?></strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"fontSize":"medium","blockVisibility":{"hideBlock":true}} -->
 <p class="has-medium-font-size"><?php esc_html_e( "State of the Word is the annual keynote address delivered by WordPress cofounder Matt Mullenweg, together with special guests. It is a moment to celebrate how far the open source project has come, share the roadmap taking shape, and see what is possible when people build the web together. Expect demos and an early preview of what's next for WordPress.", 'wporg' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
@@ -47,7 +75,7 @@
 <!-- wp:group {"metadata":{"name":"Brief"},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group"><!-- wp:columns {"isStackedOnMobile":false,"style":{"spacing":{"padding":{"top":"20px","bottom":"20px"},"blockGap":{"top":"var:preset|spacing|10","left":"var:preset|spacing|20"}},"border":{"top":{"color":"var:preset|color|light-grey-1","width":"1px"},"bottom":{"width":"0px","style":"none"},"right":[],"left":[]}}} -->
 <div class="wp-block-columns is-not-stacked-on-mobile" style="border-top-color:var(--wp--preset--color--light-grey-1);border-top-width:1px;border-bottom-style:none;border-bottom-width:0px;padding-top:20px;padding-bottom:20px"><!-- wp:column {"style":{"typography":{"lineHeight":"1.5"}},"fontFamily":"inter"} -->
-<div class="wp-block-column has-inter-font-family" style="line-height:1.5"><!-- wp:columns {"isStackedOnMobile":false,"style":{"spacing":{"margin":{"top":"0","bottom":"0"},"blockGap":{"top":"0"}}}} -->
+<div class="wp-block-column has-inter-font-family" style="line-height:1.5"><!-- wp:columns {"isStackedOnMobile":false,"style":{"spacing":{"margin":{"top":"0","bottom":"0"},"blockGap":{"top":"0"}}},"blockVisibility":{"hideBlock":true}} -->
 <div class="wp-block-columns is-not-stacked-on-mobile" style="margin-top:0;margin-bottom:0"><!-- wp:column {"width":"80px"} -->
 <div class="wp-block-column" style="flex-basis:80px"><!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"8px","bottom":"8px"}}}} -->
 <p style="margin-top:8px;margin-bottom:8px"><strong><?php esc_html_e( 'What', 'wporg' ); ?></strong></p>
@@ -61,7 +89,7 @@
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
 
-<!-- wp:columns {"isStackedOnMobile":false,"style":{"spacing":{"margin":{"top":"0","bottom":"0"},"blockGap":{"top":"0"}}}} -->
+<!-- wp:columns {"isStackedOnMobile":false,"style":{"spacing":{"margin":{"top":"0","bottom":"0"},"blockGap":{"top":"0"}}},"blockVisibility":{"hideBlock":true}} -->
 <div class="wp-block-columns is-not-stacked-on-mobile" style="margin-top:0;margin-bottom:0"><!-- wp:column {"width":"80px"} -->
 <div class="wp-block-column" style="flex-basis:80px"><!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"8px","bottom":"8px"}}}} -->
 <p style="margin-top:8px;margin-bottom:8px"><strong><?php esc_html_e( 'When', 'wporg' ); ?></strong></p>
@@ -89,7 +117,7 @@
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
 
-<!-- wp:columns {"isStackedOnMobile":false,"style":{"spacing":{"margin":{"top":"0","bottom":"0"},"blockGap":{"top":"0"}}}} -->
+<!-- wp:columns {"isStackedOnMobile":false,"style":{"spacing":{"margin":{"top":"0","bottom":"0"},"blockGap":{"top":"0"}}},"blockVisibility":{"hideBlock":true}} -->
 <div class="wp-block-columns is-not-stacked-on-mobile" style="margin-top:0;margin-bottom:0"><!-- wp:column {"width":"80px"} -->
 <div class="wp-block-column" style="flex-basis:80px"><!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"8px","bottom":"8px"}}}} -->
 <p style="margin-top:8px;margin-bottom:8px"><strong><?php esc_html_e( 'How', 'wporg' ); ?></strong></p>
@@ -186,7 +214,7 @@
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
 
-<!-- wp:cover {"dimRatio":0,"isUserOverlayColor":true,"minHeightUnit":"px","contentPosition":"center center","isDark":false,"sizeSlug":"full","metadata":{"name":"Quote"},"align":"full","style":{"color":{"duotone":"unset"},"spacing":{"margin":{"top":"var:preset|spacing|20","bottom":"var:preset|spacing|20"},"blockGap":"var:preset|spacing|10"},"border":{"radius":{"topLeft":"0px","topRight":"0px","bottomLeft":"0px","bottomRight":"0px"},"width":"0px","style":"none"}}} -->
+<!-- wp:cover {"dimRatio":0,"isUserOverlayColor":true,"contentPosition":"center center","isDark":false,"sizeSlug":"full","metadata":{"name":"Quote"},"align":"full","style":{"color":{"duotone":"unset"},"spacing":{"margin":{"top":"var:preset|spacing|20","bottom":"var:preset|spacing|20"},"blockGap":"var:preset|spacing|10"},"border":{"radius":{"topLeft":"0px","topRight":"0px","bottomLeft":"0px","bottomRight":"0px"},"width":"0px","style":"none"}}} -->
 <div class="wp-block-cover alignfull is-light" style="border-style:none;border-width:0px;border-top-left-radius:0px;border-top-right-radius:0px;border-bottom-left-radius:0px;border-bottom-right-radius:0px;margin-top:var(--wp--preset--spacing--20);margin-bottom:var(--wp--preset--spacing--20)"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:group {"style":{"spacing":{"margin":{"top":"var:preset|spacing|90","bottom":"var:preset|spacing|30"}}},"fontFamily":"eb-garamond","layout":{"type":"constrained"}} -->
 <div class="wp-block-group has-eb-garamond-font-family" style="margin-top:var(--wp--preset--spacing--90);margin-bottom:var(--wp--preset--spacing--30)"><!-- wp:image {"id":53038,"width":"60px","height":"auto","sizeSlug":"full","linkDestination":"none"} -->
 <figure class="wp-block-image size-full is-resized"><img alt="" class="wp-image-53038" src="https://wordpress.org/files/2026/08/quotemarks.png" style="width:60px;height:auto"></figure>
@@ -206,7 +234,7 @@
 <!-- /wp:group --></div></div>
 <!-- /wp:cover -->
 
-<!-- wp:group {"metadata":{"name":"Watch Parties"},"style":{"spacing":{"blockGap":"40px"}},"layout":{"type":"constrained"},"anchor":"watch-parties","blockVisibility":{"hideBlock":false}} -->
+<!-- wp:group {"metadata":{"name":"Watch Parties"},"style":{"spacing":{"blockGap":"40px"}},"layout":{"type":"constrained"},"anchor":"watch-parties","blockVisibility":{"hideBlock":true}} -->
 <div class="wp-block-group" id="watch-parties"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"fontFamily":"eb-garamond","layout":{"type":"constrained"}} -->
 <div class="wp-block-group has-eb-garamond-font-family"><!-- wp:heading {"level":3,"fontFamily":"eb-garamond"} -->
 <h3 class="wp-block-heading has-eb-garamond-font-family"><?php esc_html_e( 'Join or host a State of the Word watch party', 'wporg' ); ?></h3>
