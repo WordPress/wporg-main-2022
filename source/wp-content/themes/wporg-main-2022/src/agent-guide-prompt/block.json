@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wporg/agent-guide-prompt",
+	"version": "0.1.0",
+	"title": "Agent Guide Prompt",
+	"category": "widgets",
+	"icon": "clipboard",
+	"description": "A form that builds a prompt pointing an AI agent at the WordPress guide for AI agents, with a copy button.",
+	"textdomain": "wporg",
+	"attributes": {},
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"multiple": false,
+		"spacing": {
+			"margin": [ "top", "bottom" ]
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"viewScript": "file:./view.js",
+	"style": "file:./style-index.css"
+}
