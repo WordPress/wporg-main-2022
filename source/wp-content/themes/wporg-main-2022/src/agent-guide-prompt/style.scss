@@ -1,0 +1,155 @@
+.wp-block-wporg-agent-guide-prompt {
+	background-color: var(--wp--preset--color--white);
+	color: var(--wp--preset--color--charcoal-1);
+	border-radius: 2px;
+	padding: clamp(20px, 3vw, 32px);
+
+	.wporg-agent-guide-prompt__title {
+		margin-top: 0;
+		margin-bottom: var(--wp--preset--spacing--10);
+		color: inherit;
+	}
+
+	.wporg-agent-guide-prompt__intro {
+		margin-top: 0;
+		margin-bottom: var(--wp--preset--spacing--20);
+		font-size: var(--wp--preset--font-size--small);
+		color: var(--wp--preset--color--charcoal-4);
+	}
+
+	.wporg-agent-guide-prompt__label {
+		display: block;
+		margin: 0 0 6px;
+		padding: 0;
+		font-size: var(--wp--preset--font-size--small);
+		font-weight: 600;
+	}
+
+	.wporg-agent-guide-prompt__optional {
+		font-weight: 400;
+		color: var(--wp--preset--color--charcoal-4);
+	}
+
+	.wporg-agent-guide-prompt__goal {
+		box-sizing: border-box;
+		width: 100%;
+		padding: 9px 12px;
+		border: 1px solid var(--wp--preset--color--charcoal-5);
+		border-radius: 2px;
+		background-color: var(--wp--preset--color--white);
+		color: var(--wp--preset--color--charcoal-1);
+		font-family: inherit;
+		font-size: var(--wp--preset--font-size--small);
+		line-height: 1.714;
+
+		&:focus {
+			border-color: var(--wp--preset--color--blueberry-1);
+			outline: 1px solid var(--wp--preset--color--blueberry-1);
+		}
+	}
+
+	.wporg-agent-guide-prompt__fieldset {
+		margin: var(--wp--preset--spacing--20) 0 0;
+		padding: 0;
+		border: 0;
+		min-width: 0;
+	}
+
+	.wporg-agent-guide-prompt__modes {
+		display: grid;
+		gap: 8px;
+
+		@media (min-width: 560px) {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	.wporg-agent-guide-prompt__mode {
+		display: flex;
+		gap: 10px;
+		align-items: flex-start;
+		padding: 12px 14px;
+		border: 1px solid var(--wp--preset--color--light-grey-1);
+		border-radius: 2px;
+		cursor: pointer;
+
+		&:has(input:checked) {
+			border-color: var(--wp--preset--color--blueberry-1);
+			background-color: var(--wp--preset--color--blueberry-4);
+		}
+
+		input {
+			margin-top: 5px;
+			accent-color: var(--wp--preset--color--blueberry-1);
+		}
+
+		strong {
+			display: block;
+			font-size: var(--wp--preset--font-size--small);
+		}
+
+		span span {
+			display: block;
+			font-size: 13px;
+			line-height: 1.5;
+			color: var(--wp--preset--color--charcoal-4);
+		}
+	}
+
+	.wporg-agent-guide-prompt__preview-label {
+		margin-top: var(--wp--preset--spacing--20);
+	}
+
+	.wporg-agent-guide-prompt__preview {
+		max-height: 260px;
+		overflow: auto;
+		margin: 0 0 16px;
+		padding: 18px 20px;
+		border-radius: 2px;
+		background-color: var(--wp--preset--color--charcoal-1);
+		color: var(--wp--preset--color--light-grey-1);
+		font-size: 13px;
+		line-height: 1.6;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+
+	.wporg-agent-guide-prompt__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px 20px;
+	}
+
+	.wporg-agent-guide-prompt__copy {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		cursor: pointer;
+
+		&:disabled {
+			opacity: 0.7;
+			cursor: progress;
+		}
+	}
+
+	.wporg-agent-guide-prompt__status {
+		min-height: 1.5em;
+		margin: 0;
+		font-size: var(--wp--preset--font-size--small);
+		color: var(--wp--preset--color--charcoal-4);
+
+		&.is-ok {
+			color: #007017;
+		}
+
+		&.is-error {
+			color: #b32d2e;
+		}
+
+		// The block can sit in a dark section with light links, but its card is always white.
+		a {
+			color: var(--wp--preset--color--blueberry-1);
+		}
+	}
+}

@@ -24,6 +24,7 @@ require_once __DIR__ . '/src/random-heading/index.php';
 require_once __DIR__ . '/src/release-tables/index.php';
 require_once __DIR__ . '/src/remembers-list/index.php';
 require_once __DIR__ . '/src/privacy-request-form/index.php';
+require_once __DIR__ . '/src/agent-guide-prompt/index.php';
 
 /**
  * Actions and filters.

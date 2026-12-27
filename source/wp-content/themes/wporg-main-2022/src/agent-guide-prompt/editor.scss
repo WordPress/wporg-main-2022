@@ -1,0 +1,12 @@
+/*
+ * In the editor, ServerSideRender prints the full block (wrapper included)
+ * inside the editor's own block wrapper. Keep the card styles and margins on
+ * the outer wrapper only, so they aren't doubled.
+ */
+
+.wp-block-wporg-agent-guide-prompt .wp-block-wporg-agent-guide-prompt {
+	margin: 0 !important;
+	padding: 0;
+	background: none;
+	border-radius: 0;
+}
