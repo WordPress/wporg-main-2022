@@ -47,10 +47,7 @@ const init = ( panel ) => {
 
 	const linkPrompt = () => strings.link + '\n\n' + goalLine();
 
-	const fullPromptHeader = () =>
-		[ strings.fullIntro, '', goalLine(), '', strings.fullBegin ].join(
-			'\n'
-		);
+	const fullPromptHeader = () => [ strings.fullIntro, '', goalLine(), '', strings.fullBegin ].join( '\n' );
 
 	const setStatus = ( message, kind ) => {
 		status.textContent = message;
@@ -60,13 +57,9 @@ const init = ( panel ) => {
 
 	const render = () => {
 		if ( 'full' === currentMode() ) {
-			preview.textContent = [
-				fullPromptHeader(),
-				'',
-				strings.fullPlaceholder,
-				'',
-				strings.fullEnd,
-			].join( '\n' );
+			preview.textContent = [ fullPromptHeader(), '', strings.fullPlaceholder, '', strings.fullEnd ].join(
+				'\n'
+			);
 		} else {
 			preview.textContent = linkPrompt();
 		}
@@ -104,14 +97,7 @@ const init = ( panel ) => {
 	const buildPrompt = async () => {
 		if ( 'full' === currentMode() ) {
 			const guide = await loadFullGuide();
-			return (
-				fullPromptHeader() +
-				'\n\n' +
-				guide.trim() +
-				'\n\n' +
-				strings.fullEnd +
-				'\n'
-			);
+			return fullPromptHeader() + '\n\n' + guide.trim() + '\n\n' + strings.fullEnd + '\n';
 		}
 		return linkPrompt();
 	};
@@ -125,14 +111,14 @@ const init = ( panel ) => {
 		area.style.opacity = '0';
 		document.body.appendChild( area );
 		area.select();
-		let ok = false;
+		let copied = false;
 		try {
-			ok = document.execCommand( 'copy' );
+			copied = document.execCommand( 'copy' );
 		} catch {
-			ok = false;
+			copied = false;
 		}
 		document.body.removeChild( area );
-		return ok;
+		return copied;
 	};
 
 	/*
@@ -145,12 +131,9 @@ const init = ( panel ) => {
 			if ( window.ClipboardItem && clipboard.write ) {
 				try {
 					const blob = textPromise.then(
-						( text ) =>
-							new window.Blob( [ text ], { type: 'text/plain' } )
+						( text ) => new window.Blob( [ text ], { type: 'text/plain' } )
 					);
-					await clipboard.write( [
-						new window.ClipboardItem( { 'text/plain': blob } ),
-					] );
+					await clipboard.write( [ new window.ClipboardItem( { 'text/plain': blob } ) ] );
 					return true;
 				} catch {
 					// Fall through to writeText.
@@ -178,27 +161,26 @@ const init = ( panel ) => {
 			}
 			const text = await textPromise;
 			const size = String( Math.round( text.length / 1000 ) );
-			setStatus(
-				'full' === mode
-					? strings.copiedFull.replace( '%s', size )
-					: strings.copied,
-				'ok'
-			);
+			setStatus( 'full' === mode ? strings.copiedFull.replace( '%s', size ) : strings.copied, 'ok' );
 		} catch {
-			setStatus( strings.error, 'error' );
+			if ( 'full' === mode ) {
+				setStatus( strings.errorFull + ' ', 'error' );
+				const link = document.createElement( 'a' );
+				link.href = strings.fullTextUrl;
+				link.textContent = strings.errorFullLink;
+				status.appendChild( link );
+			} else {
+				setStatus( strings.error, 'error' );
+			}
 		} finally {
 			copyButton.disabled = false;
 		}
 	};
 
 	goalInput.addEventListener( 'input', render );
-	modeInputs.forEach( ( input ) =>
-		input.addEventListener( 'change', render )
-	);
+	modeInputs.forEach( ( input ) => input.addEventListener( 'change', render ) );
 	copyButton.addEventListener( 'click', copy );
 	render();
 };
 
-document
-	.querySelectorAll( '.wp-block-wporg-agent-guide-prompt' )
-	.forEach( init );
+document.querySelectorAll( '.wp-block-wporg-agent-guide-prompt' ).forEach( init );

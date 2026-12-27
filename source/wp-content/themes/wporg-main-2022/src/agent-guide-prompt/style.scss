@@ -7,7 +7,6 @@
 	.wporg-agent-guide-prompt__title {
 		margin-top: 0;
 		margin-bottom: var(--wp--preset--spacing--10);
-		font-size: var(--wp--preset--font-size--heading-4);
 		color: inherit;
 	}
 
@@ -97,7 +96,7 @@
 		}
 	}
 
-	#agent-guide-prompt-preview-label {
+	.wporg-agent-guide-prompt__preview-label {
 		margin-top: var(--wp--preset--spacing--20);
 	}
 
@@ -146,6 +145,11 @@
 
 		&.is-error {
 			color: #b32d2e;
+		}
+
+		// The block can sit in a dark section with light links, but its card is always white.
+		a {
+			color: var(--wp--preset--color--blueberry-1);
 		}
 	}
 }
