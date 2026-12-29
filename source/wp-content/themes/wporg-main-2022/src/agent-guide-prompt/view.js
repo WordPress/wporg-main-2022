@@ -150,7 +150,11 @@ const init = ( panel ) => {
 	};
 
 	const copy = async () => {
-		copyButton.disabled = true;
+		if ( copyButton.hasAttribute( 'aria-disabled' ) ) {
+			return;
+		}
+		// The `disabled` attribute would drop keyboard focus from the button.
+		copyButton.setAttribute( 'aria-disabled', 'true' );
 		const mode = currentMode();
 		setStatus( 'full' === mode ? strings.loading : '', '' );
 		const textPromise = buildPrompt();
@@ -173,7 +177,7 @@ const init = ( panel ) => {
 				setStatus( strings.error, 'error' );
 			}
 		} finally {
-			copyButton.disabled = false;
+			copyButton.removeAttribute( 'aria-disabled' );
 		}
 	};
 

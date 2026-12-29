@@ -127,7 +127,7 @@
 		gap: 8px;
 		cursor: pointer;
 
-		&:disabled {
+		&[aria-disabled="true"] {
 			opacity: 0.7;
 			cursor: progress;
 		}
