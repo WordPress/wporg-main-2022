@@ -296,5 +296,11 @@
 		"slug": "data-partnerships",
 		"pattern": "data-partnerships.php",
 		"template": "page-data-partnerships.html"
+	},
+	{
+		"id": 70333,
+		"slug": "agents",
+		"pattern": "agents.php",
+		"template": "page-agents.html"
 	}
 ]
