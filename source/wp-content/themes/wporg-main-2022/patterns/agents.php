@@ -103,7 +103,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:separator {"align":"wide","backgroundColor":"blueberry-3","className":"is-style-wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40"}}}} -->
-<hr class="wp-block-separator alignwide has-text-color has-blueberry-3-color has-alpha-channel-opacity has-blueberry-3-background-color has-background is-style-wide" style="margin-top:var(--wp--preset--spacing--40);margin-bottom:var(--wp--preset--spacing--40)"/>
+<hr class="wp-block-separator alignwide has-text-color has-blueberry-3-color has-alpha-channel-opacity has-blueberry-3-background-color has-background is-style-wide" style="margin-top:var(--wp--preset--spacing--40);margin-bottom:var(--wp--preset--spacing--40)">
 <!-- /wp:separator -->
 
 <!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|40"}}}} -->
@@ -454,7 +454,7 @@ npx skills add WordPress/agent-skills --skill wp-plugin-development wp-rest-api<
 <!-- /wp:paragraph -->
 
 <!-- wp:code {"style":{"spacing":{"padding":{"top":"20px","right":"20px","bottom":"20px","left":"20px"}}},"backgroundColor":"charcoal-1","textColor":"white","fontSize":"small"} -->
-<pre class="wp-block-code has-white-color has-charcoal-1-background-color has-text-color has-background has-small-font-size" style="padding-top:20px;padding-right:20px;padding-bottom:20px;padding-left:20px"><code>&lt;meta name="generator" content="WordPress agent guide; edition=wporg; version=2026-12; profile=restaurant"></code></pre>
+<pre class="wp-block-code has-white-color has-charcoal-1-background-color has-text-color has-background has-small-font-size" style="padding-top:20px;padding-right:20px;padding-bottom:20px;padding-left:20px"><code>&lt;meta name="generator" content="WordPress agent guide; edition=wporg; version=2026-12; profile=restaurant"&gt;</code></pre>
 <!-- /wp:code -->
 
 <!-- wp:paragraph {"textColor":"charcoal-3"} -->
