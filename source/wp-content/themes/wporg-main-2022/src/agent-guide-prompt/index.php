@@ -131,7 +131,7 @@ function render() {
 		</fieldset>
 
 		<p class="wporg-agent-guide-prompt__label wporg-agent-guide-prompt__preview-label" id="<?php echo esc_attr( $id_prefix ); ?>-preview-label"><?php esc_html_e( 'Prompt preview', 'wporg' ); ?></p>
-		<pre class="wporg-agent-guide-prompt__preview" tabindex="0" aria-labelledby="<?php echo esc_attr( $id_prefix ); ?>-preview-label"><?php echo esc_html( $strings['link'] . "\n\n" . $strings['goalLabel'] . ' ' . $strings['goalPlaceholder'] ); ?></pre>
+		<pre class="wporg-agent-guide-prompt__preview" role="group" tabindex="0" aria-labelledby="<?php echo esc_attr( $id_prefix ); ?>-preview-label"><?php echo esc_html( $strings['link'] . "\n\n" . $strings['goalLabel'] . ' ' . $strings['goalPlaceholder'] ); ?></pre>
 
 		<div class="wporg-agent-guide-prompt__actions">
 			<button type="button" class="wp-element-button wporg-agent-guide-prompt__copy">
