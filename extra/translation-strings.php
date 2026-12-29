@@ -10,6 +10,7 @@
  */
 
 __( 'WordPress guide for AI agents', 'wporg' );
+__( 'The official WordPress guide for AI agents. Copy one prompt into the AI agent you already use, and it learns to build your site the WordPress way.', 'wporg' );
 __( 'AI and data partnerships', 'wporg' );
 __( 'AI companies that crawl WordPress.org can ask here for access that works better for them and doesn’t strain the site, and help support WordPress.', 'wporg' );
 __( 'WordPress 7.2', 'wporg' );
