@@ -2,6 +2,7 @@
 /**
  * Title: WordPress guide for AI agents
  * Slug: wporg-main-2022/agents
+ * Description: The official WordPress guide for AI agents. Copy one prompt into the AI agent you already use, and it learns to build your site the WordPress way.
  * Inserter: no
  *
  * Generated from the page editor on wordpress.org. The content sync overwrites changes made here.
