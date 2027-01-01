@@ -79,7 +79,7 @@ function get_prompt_strings() {
 		'copiedFull'      => __( 'Copied the prompt and the full guide (%s KB). Paste it into your agent. If it won\'t send, sign in to your AI app and try again.', 'wporg' ),
 		'error'           => __( 'Couldn\'t copy. Select the text above and copy it yourself.', 'wporg' ),
 		// The preview never holds the guide itself, so copying it by hand isn't enough in full mode.
-		'errorFull'       => __( 'Couldn\'t copy the full guide. Copy the text above, then open the guide file, copy all of it, and paste both into your agent.', 'wporg' ),
+		'errorFull'       => __( 'Couldn\'t copy the full guide. Copy the text above and paste it into your agent. Then open the guide file, copy all of it, and paste that too.', 'wporg' ),
 		'errorFullLink'   => __( 'Open the guide file', 'wporg' ),
 	);
 }
@@ -131,7 +131,7 @@ function render() {
 		</fieldset>
 
 		<p class="wporg-agent-guide-prompt__label wporg-agent-guide-prompt__preview-label" id="<?php echo esc_attr( $id_prefix ); ?>-preview-label"><?php esc_html_e( 'Prompt preview', 'wporg' ); ?></p>
-		<pre class="wporg-agent-guide-prompt__preview" tabindex="0" aria-labelledby="<?php echo esc_attr( $id_prefix ); ?>-preview-label"><?php echo esc_html( $strings['link'] . "\n\n" . $strings['goalLabel'] . ' ' . $strings['goalPlaceholder'] ); ?></pre>
+		<pre class="wporg-agent-guide-prompt__preview" role="group" tabindex="0" aria-labelledby="<?php echo esc_attr( $id_prefix ); ?>-preview-label"><?php echo esc_html( $strings['link'] . "\n\n" . $strings['goalLabel'] . ' ' . $strings['goalPlaceholder'] ); ?></pre>
 
 		<div class="wporg-agent-guide-prompt__actions">
 			<button type="button" class="wp-element-button wporg-agent-guide-prompt__copy">
